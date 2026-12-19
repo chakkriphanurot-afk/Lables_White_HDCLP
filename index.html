@@ -1,0 +1,3065 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HD CLP White Lable">
+<meta name="theme-color" content="#166534">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>HD CLP White Lable</title>
+<meta name="description" content="HD CLP White Lable เว็บแอปเช็คลิสต์วันหมดอายุสินค้าภายในสาขา แบ่งตามตู้/โซน บันทึกผู้ตรวจและวันที่ตรวจ แสดงสินค้าใกล้หมดอายุและหมดอายุแล้วด้วยสีเตือน ใช้งานบนมือถือได้ ข้อมูลเก็บในเบราว์เซอร์ของเครื่อง ดาวน์โหลดตารางเป็นไฟล์ PDF หรือภาพ PNG ในรูปแบบ A4 แนวนอนได้ คล้ายแอปตรวจสอบสต็อกหรือเช็คลิสต์หน้าร้าน">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #EBEBEB;
+  --card: #AEAEAE;
+  --card-border: #9E9E9E;
+  --bar: #4A4644;
+  --bar-ink: #FFFFFF;
+  --surface: #FFFFFF;
+  --ink: #16191D;
+  --muted: #3A3F47;
+  --placeholder: #767C87;
+  --line: #D0D4DC;
+  --focus: #2563EB;
+  --ok: #22C55E;
+  --ok-bg: #166534;
+  --no: #EF4444;
+  --no-bg: #991B1B;
+  --sw-bg: #1F242B;
+  --sw-btn: #2B313A;
+  --sw-border: #3B424E;
+  --yb: #FEF3C7; --yt: #92400E; --ym: #F59E0B;
+  --ob: #FFEDD5; --ot: #9A3412; --om: #F97316;
+  --rb: #FEE2E2; --rt: #991B1B; --rm: #EF4444;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 "Sarabun", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 12px 12px calc(98px + env(safe-area-inset-bottom, 0px));
+  transition: max-width 0.2s;
+}
+
+.app-shell.is-wide {
+  max-width: 960px;
+}
+
+input, select, button, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button, a, select, input {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Top 3-column bar: Check Date | Inspector 1 | Inspector 2 */
+.top-inputs {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* 1-Click Google Sheet Daily Sync Bar */
+.sync-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr auto;
+  gap: 8px;
+  margin-bottom: 6px;
+  align-items: center;
+}
+
+.sync-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  transition: transform 0.1s, background 0.15s, opacity 0.15s;
+}
+
+.sync-btn:active {
+  transform: scale(0.97);
+}
+
+.sync-btn:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+
+.sync-btn.pull {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.sync-btn.pull:hover {
+  background: #F8FAFC;
+}
+
+.sync-btn.push {
+  background: #166534;
+  color: #FFFFFF;
+  border: 1px solid #15803D;
+}
+
+.sync-btn.push:hover {
+  background: #15803D;
+}
+
+.sync-btn.cfg {
+  min-width: 46px;
+  padding: 8px 11px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.sync-caption {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 2px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.white-box {
+  background: var(--surface);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-md);
+  min-height: 48px;
+  padding: 8px 10px;
+  width: 100%;
+  box-shadow: var(--shadow-sm);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.white-box::placeholder {
+  color: var(--placeholder);
+  font-weight: 400;
+  font-size: 13.5px;
+}
+
+.white-box.center {
+  text-align: center;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+/* Date field wrapper with embedded calendar picker */
+.date-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-md);
+  min-height: 48px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.date-box:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.date-box input.dt {
+  border: 0;
+  background: transparent;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 25px 6px 6px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.date-box input.dt::placeholder {
+  color: var(--placeholder);
+  font-weight: 400;
+  font-size: 13.5px;
+}
+
+.cal-btn {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748B;
+  font-size: 13px;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.cal-btn:hover {
+  background: #F1F5F9;
+}
+
+.cal-btn input[type="date"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+
+.dl-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.dl-bar select{grid-column:1/-1;min-height:42px;font-size:14px}
+@media (min-width:640px){.dl-bar{grid-template-columns:1fr 1fr 1.6fr}.dl-bar select{grid-column:auto}}
+
+/* Sticky Zone Tabs + Search Banner Container */
+.sticky-shell {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: var(--bg);
+  padding: 6px 4px 8px;
+  margin: 0 -4px 4px;
+}
+
+/* Zone Tabs Row with Left/Right Scroll Controls */
+.zone-nav-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.zscroll-btn {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 46px;
+  margin-top: 2px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  padding: 0;
+  transition: background 0.15s, opacity 0.15s, transform 0.1s;
+}
+
+.zscroll-btn:hover:not(:disabled) {
+  background: #F8FAFC;
+}
+
+.zscroll-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.zscroll-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.zone-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  padding: 2px 2px 7px;
+  scrollbar-width: thin;
+  scrollbar-color: #9CA3AF transparent;
+  user-select: none;
+  cursor: grab;
+}
+
+.zone-tabs.dragging {
+  cursor: grabbing;
+}
+
+.zone-tabs::after {
+  content: "";
+  flex: 0 0 4px;
+}
+
+.zone-tabs::-webkit-scrollbar {
+  height: 5px;
+}
+
+.zone-tabs::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.zone-tabs::-webkit-scrollbar-thumb {
+  background: rgba(74, 70, 68, 0.35);
+  border-radius: 99px;
+}
+
+.ztab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  min-height: 46px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+
+.ztab:active {
+  transform: scale(0.97);
+}
+
+.ztab:hover {
+  background: #F8FAFC;
+}
+
+.ztab[aria-current="page"] {
+  background: var(--bar);
+  color: #FFFFFF;
+  border-color: var(--bar);
+}
+
+.ztab small {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.dot.y { background: var(--ym); }
+.dot.o { background: var(--om); }
+.dot.r { background: var(--rm); }
+
+/* Alert Summary Strip */
+#alerts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 10px;
+}
+#alerts:empty {
+  display: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.pill.y { background: var(--yb); color: var(--yt); border-color: #FDE68A; }
+.pill.o { background: var(--ob); color: var(--ot); border-color: #FED7AA; }
+.pill.r { background: var(--rb); color: var(--rt); border-color: #FECACA; }
+.pill.x { background: var(--rb); color: var(--rt); border-color: #FECACA; margin-bottom: 10px; }
+
+/* Dark Header Banner (matches dark bar in mockup) */
+.sticky-shell .dark-banner {
+  margin-bottom: 0;
+}
+
+.dark-banner {
+  background: var(--bar);
+  color: var(--bar-ink);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.banner-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.banner-title h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.banner-badge {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.banner-right {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.banner-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 8px;
+  padding: 6px 11px;
+  min-height: 40px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-bar:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.btn-bar:active {
+  transform: scale(0.97);
+}
+
+.btn-bar.active {
+  background: #FFFFFF;
+  color: var(--bar);
+  border-color: #FFFFFF;
+}
+
+.gs-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94A3B8;
+  display: inline-block;
+}
+.gs-dot.ok { background: #22C55E; }
+.gs-dot.busy { background: #F59E0B; }
+.gs-dot.err { background: #EF4444; }
+
+.banner-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 100%;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 16px;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.fpill {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.92);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 40px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.fpill[aria-current="true"] {
+  background: #FFFFFF;
+  color: var(--bar);
+}
+
+.fpill small {
+  margin-left: 4px;
+  opacity: 0.82;
+}
+
+/* Sub-panels for adding items / editing zone */
+.sub-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 12px;
+  display: grid;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sub-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-solid {
+  background: var(--bar);
+  color: #FFFFFF;
+  border: 1px solid var(--bar);
+  border-radius: var(--radius-md);
+  min-height: 46px;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  min-height: 46px;
+  padding: 8px 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-danger {
+  background: var(--no);
+  color: #FFFFFF;
+  border: 1px solid var(--no);
+  border-radius: var(--radius-md);
+  min-height: 46px;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Item Cards List (mobile-optimized proportions) */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.item-card.ok {
+  box-shadow: inset 6px 0 0 #16A34A;
+}
+
+.item-card.no {
+  box-shadow: inset 6px 0 0 #DC2626;
+}
+
+.item-card.y {
+  box-shadow: inset 6px 0 0 var(--ym);
+}
+
+.item-card.o {
+  box-shadow: inset 6px 0 0 var(--om);
+}
+
+.item-card.r {
+  box-shadow: inset 6px 0 0 var(--rm);
+}
+
+/* Card Header: Item Name + Badges */
+.ic-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ic-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #111317;
+  line-height: 1.3;
+  flex: 1;
+  min-width: 170px;
+}
+
+.ic-badges {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ic-tag {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+.ic-tag.y { background: var(--yb); color: var(--yt); }
+.ic-tag.o { background: var(--ob); color: var(--ot); }
+.ic-tag.r { background: var(--rb); color: var(--rt); }
+
+.ic-checker {
+  font-size: 12.5px;
+  color: #1F2329;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+
+/* Card Middle Row: Mfr Date | Exp Date | Two Equal White Square Buttons */
+.ic-mid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 108px;
+  gap: 8px;
+  align-items: end;
+}
+
+.field-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field-lbl {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1A1E24;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ic-mid .date-box {
+  min-height: 50px;
+  height: 50px;
+}
+
+.ic-mid .date-box input.dt {
+  min-height: 48px;
+}
+
+/* Two Separate Equal White Square Pass/Fail Buttons */
+.status-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 108px;
+  height: 50px;
+}
+
+.st-btn {
+  width: 50px;
+  height: 50px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s, background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.st-btn:active {
+  transform: scale(0.94);
+}
+
+.st-btn.ok {
+  color: #16A34A;
+}
+
+.st-btn.no {
+  color: #DC2626;
+}
+
+.st-btn:hover {
+  background: #F8FAFC;
+}
+
+.st-btn.ok.on {
+  background: #16A34A;
+  color: #FFFFFF;
+  border-color: #15803D;
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.35);
+}
+
+.st-btn.no.on {
+  background: #DC2626;
+  color: #FFFFFF;
+  border-color: #B91C1C;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+}
+
+/* Card Bottom Row: Type Select | Note Input */
+.ic-bot {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 8px;
+}
+
+.ic-edit-bar {
+  display: flex;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.ic-edit-bar button {
+  flex: 1;
+  min-height: 42px;
+  background: var(--surface);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ic-edit-bar button.arm {
+  background: var(--no);
+  color: #FFFFFF;
+  border-color: var(--no);
+}
+
+/* Mobile responsiveness for narrow phones */
+@media (max-width: 420px) {
+  .app-shell {
+    padding: 10px 10px calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  .top-inputs {
+    gap: 6px;
+  }
+  .item-card {
+    padding: 12px;
+  }
+  .field-lbl {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 355px) {
+  .ic-mid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ic-mid .status-col {
+    grid-column: 1 / -1;
+  }
+  .status-pair {
+    width: 100%;
+  }
+  .st-btn {
+    width: 100%;
+  }
+}
+
+/* Home & Overview Views */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.zcard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 108px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.zcard b {
+  font-size: 17px;
+}
+
+.bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: #E5E7EB;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: #16A34A;
+  width: 0;
+  transition: width 0.2s;
+}
+
+.al-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 6px solid;
+  margin-bottom: 6px;
+  background: var(--surface);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.al-card.y { background: var(--yb); border-color: var(--ym); color: var(--yt); }
+.al-card.o { background: var(--ob); border-color: var(--om); color: var(--ot); }
+.al-card.r { background: var(--rb); border-color: var(--rm); color: var(--rt); }
+
+.tw {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+table.ov {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 780px;
+}
+
+.ov th {
+  background: var(--bar);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 8px;
+  text-align: left;
+}
+
+.ov td {
+  border-top: 1px solid var(--line);
+  padding: 7px 8px;
+  font-size: 14px;
+}
+
+.ov tr.zr td {
+  background: #635E5B;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.ov tr.zr a {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.ov tr[data-a] {
+  cursor: pointer;
+}
+.ov tr.y { background: var(--yb); }
+.ov tr.o { background: var(--ob); }
+.ov tr.r { background: var(--rb); }
+
+.sok { color: #16A34A; font-size: 18px; }
+.sno { color: #DC2626; font-size: 18px; }
+
+.empty-state {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--muted);
+  box-shadow: var(--shadow-sm);
+}
+
+.pager {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.pager button {
+  flex: 1;
+  max-width: 170px;
+  min-height: 46px;
+  background: var(--bar);
+  color: #FFFFFF;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pager select {
+  flex: 1;
+  max-width: 145px;
+  min-height: 46px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.foot {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 16px 2px 0;
+  text-align: center;
+}
+
+/* Google Sheet Sync Bottom-Sheet / Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (min-width: 560px) {
+  .modal-backdrop {
+    align-items: center;
+    padding: 16px;
+  }
+}
+
+.modal-card {
+  background: var(--surface);
+  width: 100%;
+  max-width: 500px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  border-radius: 18px 18px 0 0;
+  padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .modal-card {
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+  }
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modal-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modal-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #F8FAFC;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gs-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: #166534;
+  font-weight: 700;
+  font-size: 14.5px;
+  text-decoration: none;
+}
+
+.gs-status-box {
+  font-size: 13.5px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.gs-status-box.ok {
+  background: #F0FDF4;
+  border-color: #BBF7D0;
+  color: #166534;
+}
+
+.gs-status-box.err {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+
+.gs-grid-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.gs-sec {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gs-lbl {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gs-note {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.gs-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gs-check input {
+  width: 20px;
+  height: 20px;
+}
+
+.gs-code {
+  background: #1E293B;
+  color: #F8FAFC;
+  padding: 10px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  overflow-x: auto;
+  white-space: pre;
+  max-height: 170px;
+  margin: 6px 0;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  background: #1F242B;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 60;
+  max-width: 90vw;
+  font-size: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.toast.on {
+  opacity: 1;
+}
+/* ===== แถบด้านบนที่ยึดไว้: ย่อให้เล็กกว่า 1/4 ของหน้าจอ ===== */
+.sticky-shell{padding:4px;margin:0 -4px 2px;max-height:24vh;max-height:24dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+@media (max-height:480px){.sticky-shell{position:static;max-height:none}}
+.sticky-shell .zone-nav-wrap{gap:4px;margin-bottom:4px;align-items:center}
+.sticky-shell .zscroll-btn{width:28px;height:34px;margin-top:0;font-size:18px}
+.sticky-shell .zone-tabs{gap:6px;padding:1px 2px 2px;scrollbar-width:none}
+.sticky-shell .zone-tabs::-webkit-scrollbar{display:none}
+.sticky-shell .ztab{min-height:34px;padding:4px 11px;font-size:14px;gap:5px}
+.sticky-shell .ztab small{font-size:11px}
+.sticky-shell #alerts{flex-wrap:nowrap;overflow-x:auto;margin-bottom:4px;gap:5px;scrollbar-width:none}
+.sticky-shell #alerts::-webkit-scrollbar{display:none}
+.sticky-shell .pill{padding:1px 8px;font-size:12px}
+.sticky-shell .dark-banner{padding:6px 8px;gap:6px}
+.sticky-shell .banner-top{flex-wrap:nowrap;gap:6px}
+.sticky-shell .banner-title{flex:1 1 auto;gap:6px;min-width:0}
+.sticky-shell .banner-title h2{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sticky-shell .banner-badge{padding:1px 8px;font-size:11.5px;flex:none}
+.sticky-shell .banner-right,.sticky-shell .banner-actions{flex-wrap:nowrap;gap:4px;flex:none}
+.sticky-shell .btn-bar{min-height:32px;padding:2px 9px;font-size:12.5px;gap:4px}
+.sticky-shell .banner-tools{flex-wrap:nowrap;gap:6px}
+.sticky-shell .search-input{flex:1 1 90px;min-height:34px;padding:2px 10px;font-size:16px}
+.sticky-shell .filter-pills{width:auto;flex:0 0 auto;gap:4px}
+.sticky-shell .fpill{flex:0 0 auto;min-height:32px;padding:2px 8px;font-size:12.5px}
+.sticky-shell .fpill small{margin-left:3px}
+/* ===== ช่องค้นหาอยู่ด้านบนแถวเดียวกับปุ่มกรอง: กดพิมพ์แล้วขยายเต็มแถว ===== */
+.pager{bottom:0;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px))}
+.pager button,.pager select{min-height:40px}
+.app-shell{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.sticky-shell .dark-banner{padding:6px 8px;gap:6px}
+.sticky-shell .banner-tools:focus-within .filter-pills{display:none}
+.sticky-shell .banner-tools:focus-within .search-input{flex:1 1 100%}
+.sticky-shell .search-input{-webkit-appearance:none;appearance:none;padding-left:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:10px center;background-size:18px 18px}
+.sync-bar{grid-template-columns:1fr 1.18fr auto auto}
+.sync-bar{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) 42px 42px;gap:6px}
+.sync-bar .sync-btn{min-width:0;padding:8px 6px;white-space:nowrap}
+.sync-bar .sync-btn.cfg{width:42px;padding:8px 0}
+#fsBtn{background:var(--bar);color:#fff;border-color:var(--bar)}
+#fsBtn svg{width:20px;height:20px}
+@media (max-width:360px){.sync-bar .sync-btn{font-size:13px;gap:3px}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Row 1: Date | Inspector 1 | Inspector 2 -->
+  <header class="top-inputs" aria-label="ข้อมูลการตรวจสอบ">
+    <div class="date-box">
+      <input class="dt" id="dt" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปป" autocomplete="off" aria-label="วันที่ตรวจ">
+      <span class="cal-btn" title="เลือกวันที่ตรวจ">📅<input type="date" id="dtc" data-c tabindex="-1" aria-label="เลือกวันที่จากปฏิทิน"></span>
+    </div>
+    <input class="white-box center" id="c1" placeholder="ผู้ตรวจ 1 (Name)" autocomplete="off" aria-label="ผู้ตรวจสอบ 1">
+    <input class="white-box center" id="c2" placeholder="ผู้ตรวจ 2 (Name)" autocomplete="off" aria-label="ผู้ตรวจสอบ 2">
+  </header>
+
+  <!-- 1-Click Google Sheet Daily Sync Bar -->
+  <div class="sync-bar" aria-label="ซิงก์ข้อมูล Google Sheet">
+    <button type="button" class="sync-btn pull" id="onePullBtn" data-a="gsPull">⬇ ดึงข้อมูลชีต</button>
+    <button type="button" class="sync-btn push" id="onePushBtn" data-a="gsPush">⬆ บันทึกลงชีต</button>
+    <button type="button" class="sync-btn cfg" id="gsBtn" data-a="gsOpen" aria-label="ตั้งค่า Google Sheet" title="ตั้งค่าการเชื่อมต่อ Google Sheet"><i class="gs-dot ok" id="gsDot"></i>⚙</button>
+    <button type="button" class="sync-btn cfg" id="fsBtn" aria-label="เต็มจอ" title="เต็มจอ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+  <div class="sync-caption" id="gsMiniBar">
+    <span id="gsMiniTxt">เชื่อมต่อ Google Sheet แล้ว · กดปุ่มเดียวเพื่อดึงหรือบันทึกข้อมูลรายวัน</span>
+  </div>
+
+  <div class="pill x" id="warn" hidden>เครื่องนี้บันทึกข้อมูลไม่ได้ ข้อมูลจะหายเมื่อปิดหน้า</div>
+
+  <!-- Sticky Zone Tabs + Search Banner -->
+  <div class="sticky-shell" id="stickyShell">
+    <div class="zone-nav-wrap">
+      <button type="button" class="zscroll-btn" id="zPrev" data-a="zscr" data-d="-1" aria-label="เลื่อนดูตู้ทางซ้าย">‹</button>
+      <nav class="zone-tabs" id="nav" aria-label="เมนูโซน"></nav>
+      <button type="button" class="zscroll-btn" id="zNext" data-a="zscr" data-d="1" aria-label="เลื่อนดูตู้ทางขวา">›</button>
+    </div>
+
+    <!-- Global Alerts Strip -->
+    <div id="alerts"></div>
+
+    <!-- Dark Header Bar (Zone / Overview Controls) -->
+    <section class="dark-banner" id="darkBar">
+      <div class="banner-top">
+        <div class="banner-title">
+          <h2 id="barTitle">ตู้ของแห้ง</h2>
+          <span class="banner-badge" id="barCount"></span>
+        </div>
+        <div class="banner-right">
+          <div class="banner-actions" id="zoneActions">
+            <button class="btn-bar" id="tdBtn" data-a="td" hidden>วันนี้</button>
+            <button class="btn-bar" id="ed" data-a="edit">✎ แก้ไข</button>
+            <button class="btn-bar" id="addB" data-a="add">+ เพิ่มสินค้า</button>
+          </div>
+        </div>
+      </div>
+      <div class="banner-tools" id="tools">
+        <input class="search-input" id="q" type="search" placeholder="ค้นหาสินค้า…" aria-label="ค้นหาสินค้า" autocomplete="off">
+        <div class="filter-pills" id="seg"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Add Item / Edit Zone Panels -->
+  <div class="sub-panel" id="addP" hidden>
+    <div style="font-weight:700">เพิ่มสินค้าใหม่ในโซนนี้</div>
+    <div class="sub-row">
+      <input class="white-box" id="aN" placeholder="ชื่อสินค้า" autocomplete="off" style="flex:2;min-width:180px;border:1px solid var(--line)">
+      <select class="white-box" id="aT" style="flex:1;min-width:140px;border:1px solid var(--line)"></select>
+      <button class="btn-solid" data-a="addok">บันทึกสินค้า</button>
+    </div>
+  </div>
+
+  <div class="sub-panel" id="zbar" hidden>
+    <div style="font-weight:700">ตั้งค่าโซน</div>
+    <div class="sub-row">
+      <input class="white-box" id="zn" aria-label="ชื่อโซน" style="flex:1;border:1px solid var(--line)">
+      <button class="btn-danger" id="zdel" data-a="zdel">ลบโซนนี้</button>
+    </div>
+  </div>
+
+  <!-- Zone Cards List -->
+  <main id="vZone">
+    <div class="card-list" id="cardList"></div>
+  </main>
+
+  <!-- Overview Table -->
+  <section id="vOv" hidden>
+    <div class="dl-bar" aria-label="ดาวน์โหลดตาราง">
+      <button type="button" class="sync-btn pull" id="dlPdf">📄 ดาวน์โหลด PDF</button>
+      <button type="button" class="sync-btn pull" id="dlImg">🖼 บันทึกภาพทุกหน้า</button>
+      <select id="dlPage" class="white-box" aria-label="บันทึกภาพเฉพาะหน้า"></select>
+    </div>
+    <div class="tw">
+      <table class="ov">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>ชื่อสินค้า</th>
+            <th>วันหมดอายุผู้ผลิต</th>
+            <th>วันหมดอายุ</th>
+            <th>ประเภท</th>
+            <th>สถานะ</th>
+            <th>หมายเหตุ</th>
+            <th>ผู้ตรวจ 1</th>
+            <th>ผู้ตรวจ 2</th>
+          </tr>
+        </thead>
+        <tbody id="ob"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Home Summary View -->
+  <section id="vHome" hidden>
+    <div id="alist" style="margin-bottom:12px"></div>
+    <div class="home-grid" id="cards"></div>
+    <div class="sub-panel" id="zP" hidden style="margin-top:12px">
+      <div style="font-weight:700">เพิ่มโซนเก็บสินค้าใหม่</div>
+      <div class="sub-row">
+        <input class="white-box" id="zN" placeholder="ชื่อโซนใหม่ (เช่น ตู้เย็นหลังร้าน)" autocomplete="off" style="flex:1;border:1px solid var(--line)">
+        <button class="btn-solid" data-a="zok">เพิ่มโซน</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">ต้องตรวจเช็คและอัปเดตรายการสินค้าทุกครั้งที่มีสินค้าเข้ามาใหม่ เพื่อป้องกันสินค้าหมดอายุภายในสาขา พร้อมลงชื่อผู้ตรวจสอบและ Duty</p>
+</div>
+
+<div class="pager" id="pager" hidden>
+  <button data-a="pg" data-p="prev">◀ ก่อนหน้า</button>
+  <select id="pj" aria-label="ข้ามไปหน้า"></select>
+  <button data-a="pg" data-p="next">ถัดไป ▶</button>
+</div>
+
+<!-- Google Sheet Connection Modal -->
+<div class="modal-backdrop" id="gsModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="gsTitle">
+    <div class="modal-head">
+      <h3 id="gsTitle">เชื่อมข้อมูล Google Sheet รายวัน</h3>
+      <button type="button" class="modal-close" data-a="gsClose" aria-label="ปิด">✕</button>
+    </div>
+
+    <a class="gs-link" href="https://docs.google.com/spreadsheets/d/123Vui7AS7MiJBx_ZLlORHueulNChsjNjf2wKH3ZywBA/edit?usp=sharing" target="_blank" rel="noopener">
+      <span>เปิดไฟล์ Google Sheet ที่เชื่อมไว้</span>
+      <span>↗</span>
+    </a>
+
+    <div class="gs-status-box ok" id="gsStatus">เชื่อมต่อกับ Google Sheet เรียบร้อยแล้ว พร้อมใช้งานกดปุ่มเดียว</div>
+
+    <div class="gs-grid-btns">
+      <button type="button" class="btn-solid" id="gsPullBtn" data-a="gsPull">⬇ ดึงข้อมูลจากชีต</button>
+      <button type="button" class="btn-solid" id="gsPushBtn" data-a="gsPush">⬆ บันทึกลงชีต</button>
+    </div>
+
+    <div class="gs-sec">
+      <label class="gs-lbl" for="gsUrl">Apps Script Web App URL (ผูกไว้ให้เรียบร้อยแล้ว)</label>
+      <input class="white-box" id="gsUrl" type="text" placeholder="วางลิงก์ Web App ที่ได้จากการ Deploy" autocomplete="off" style="border:1px solid var(--line);font-size:13.5px">
+      <div class="gs-note">บันทึกข้อมูลแยกตามวันที่ลงแท็บ <b>ประวัติรายวัน</b> ทุกวันโดยไม่ทับข้อมูลวันก่อนหน้า พร้อมอัปเดตสถานะล่าสุดในแท็บตู้สินค้าทั้ง 5 โซน</div>
+      <label class="gs-check">
+        <input type="checkbox" id="gsAuto">
+        <span>ซิงก์ขึ้น Google Sheet อัตโนมัติเมื่อกดตรวจ / แก้วันที่</span>
+      </label>
+      <label class="gs-check">
+        <input type="checkbox" id="gsAutoPull">
+        <span>ดึงข้อมูลล่าสุดจาก Google Sheet อัตโนมัติเมื่อเปิดแอป</span>
+      </label>
+      <details>
+        <summary style="cursor:pointer;font-size:13.5px;font-weight:600;color:var(--focus)">ดูโค้ด Apps Script ที่เชื่อมไว้</summary>
+        <pre class="gs-code" id="gsCode"></pre>
+        <button type="button" class="btn-outline" data-a="gsScript" style="width:100%">คัดลอกโค้ด Apps Script</button>
+      </details>
+    </div>
+
+    <div class="gs-sec">
+      <div class="gs-lbl">คัดลอก / วางตารางโดยตรง (สำรอง)</div>
+      <div class="gs-grid-btns">
+        <button type="button" class="btn-outline" data-a="gsCopy">คัดลอกโซนนี้ไปวางชีต</button>
+        <button type="button" class="btn-outline" data-a="gsPasteToggle">วางข้อมูลจากชีต</button>
+      </div>
+      <div id="gsPasteWrap" hidden style="display:grid;gap:8px;margin-top:4px">
+        <textarea class="white-box" id="gsPasteTxt" rows="4" placeholder="ก๊อปปี้แถวสินค้าจาก Google Sheet (คอลัมน์ A ถึง I) มาวางที่นี่..." style="border:1px solid var(--line);font-size:13.5px;min-height:92px"></textarea>
+        <button type="button" class="btn-solid" data-a="gsPasteApply">นำเข้าข้อมูลลงโซนปัจจุบัน</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const K = 'expchk-v1';
+const $ = s => document.querySelector(s);
+const PAGE = 15;
+const TYPES = ['-', 'สิ้นวัน', 'สิ้นวัน/ตามสภาพ', '2 วัน', '3 วัน', '7 วัน', '14 วัน', '1 เดือน', '3 เดือน', '6 เดือน', 'ตามผู้ผลิต', 'ตามสภาพ'];
+const SEED = [
+  ['ตู้ของแห้ง', 'Vanilla Cone Mix|1 เดือน|2;Waffle Mix|1 เดือน|2;Kite Flour|1 เดือน|2;Coconut Powder|1 เดือน;Cornstarch|3 เดือน;Sugar|1 เดือน|2;Sugar Bekerry|1 เดือน|2;Sugar (ซอง)|ตามผู้ผลิต|2;Brown Sugar|ตามผู้ผลิต|2;I-Cing|1 เดือน|2;Equal|ตามผู้ผลิต;Soda|-;Caramel Sauce|1 เดือน|2;illy|-|2;Almond|1 เดือน|2;Grapeseed Oil|1 เดือน|2;Rainbow Sprinkle|1 เดือน|2;Chocolate Sprinkle|1 เดือน|2;Chocolate Coating|-;Orange|-;Orange Juice|-;Matcha|3 เดือน;Salt|1 เดือน;Cookie|-|2;M & M|-|2;Nutella|6 เดือน|2;Egg|ตามผู้ผลิต|2;Cone|ตามผู้ผลิต|2;Granola|ตามผู้ผลิต|2;English Tea|ตามผู้ผลิต;Strawberry Tea|ตามผู้ผลิต;Peppermint Tea|ตามผู้ผลิต;Green Tea|ตามผู้ผลิต;Earl Grey Tea|ตามผู้ผลิต;Lemon Tea|ตามผู้ผลิต;Camomile Tea|ตามผู้ผลิต;Peach Tea|ตามผู้ผลิต;Evian|-;Marshmallow|-;Cocoa Powder|-;Matcha Powder|ตามผู้ผลิต;Strawberry Sauce (Imperial)|-'],
+  ['ตู้ Tempering', 'Chocolate Dome|6 เดือน;Chocolate Swirl|6 เดือน|2;Chocolate Sauce|-;HD Logo|-|2;HBD Logo|6 เดือน|2;Brownie|ตามผู้ผลิต|2;Butter|ตามผู้ผลิต|2;Toast|ตามผู้ผลิต|2;Lava|3 วัน|2'],
+  ['ตู้ Storage', 'Raspberry Frozen|14 วัน;Mango Frozen|14 วัน'],
+  ['ตู้ UR', 'Strawberry|สิ้นวัน/ตามสภาพ|2;Apple|สิ้นวัน/ตามสภาพ;Kiwi|สิ้นวัน/ตามสภาพ;ผลไม้รวม|สิ้นวัน/ตามสภาพ;Crepe|สิ้นวัน|2;Toast|3 วัน;Brownie|3 วัน;Chocolate Sauce|7 วัน;Chocolate Sauce (แกลลอน)|14 วัน;Strawberry Sauce|7 วัน;Syrub|7 วัน;Milk|3 วัน|3;Whipping|สิ้นวัน;Whip|2 วัน|3;Coke|-;Evian|-;Water (เหยือก)|-;Orange Juice|3 วัน;Crepe (TA)|3 วัน;Orange|2 วัน;Peach in Syrub|2 วัน;Waffle Mix|สิ้นวัน|2;HD Logo|14 วัน;HBD Logo|14 วัน;M & M|7 วัน;Chocolate Swirl|14 วัน;Soda|สิ้นวัน;Kati|สิ้นวัน'],
+  ['108 Menu', 'Tulip Cocoa Powder|1 เดือน|2;Tulip Dark Choc|-|2;Biscoff|-|2;Biscoff Spread|-|2;Blue Monin|1 เดือน;Caramel Monin|1 เดือน;Rose Monin|1 เดือน;Strawberry Monin|1 เดือน;Kiwi Monin|1 เดือน;Strawberry Sauce (Synova)|1 เดือน;Peach Sauce (Synova)|1 เดือน;Tropical Sauce (Synova)|1 เดือน;Passion Fruit Sauce (Synova)|1 เดือน;Blueberry Sauce (Synova)|1 เดือน;Pineapple Sauce (Synova)|1 เดือน;Guava Sauce (Synova)|1 เดือน;Lychee Sauce (Synova)|1 เดือน;Mascat Sauce (Synova)|1 เดือน;Kyoho Sauce (Synova)|1 เดือน;Plum Sauce (Synova)|1 เดือน;Fourberry Sauce (Synova)|1 เดือน;Houjicha|-;Orange Juice (Jagota)|-;Mango Juice (Jagota)|-;Mangosteen Lychee Juice (Jagota)|-;Mangosteen Juice (Jagota)|-;Orange Passion Juice (Jagota)|-;Pineapple in Syrub|-;Sprite Lemon Mint|สิ้นวัน;Passion Fruit|สิ้นวัน/ตามสภาพ']
+];
+
+let uid = 0;
+const nid = () => 'i' + Date.now().toString(36) + (uid++).toString(36);
+
+function seed() {
+  return {
+    c1: '',
+    c2: '',
+    days: {},
+    zones: SEED.map(([n, s]) => ({
+      id: nid(),
+      name: n,
+      items: s.split(';').flatMap(p => {
+        const [a, b, c] = p.split('|');
+        return Array.from({ length: +c || 1 }, () => ({
+          id: nid(),
+          name: a,
+          type: b,
+          mfr: '',
+          exp: ''
+        }));
+      })
+    }))
+  };
+}
+
+let D = null;
+try { D = JSON.parse(localStorage.getItem(K)); } catch (e) {}
+if (!D || !D.zones || !D.zones.length) D = seed();
+
+function save(skipSync) {
+  try { localStorage.setItem(K, JSON.stringify(D)); }
+  catch (e) { $('#warn').hidden = false; }
+  if (!skipSync && D.gsApi && D.gsAuto) scheduleAutoSync();
+}
+
+const isoOf = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const todayStr = () => isoOf(new Date());
+
+let TODAY = todayStr();
+let date = TODAY;
+let edit = false;
+let delArm = null;
+let filt = 'all';
+let addOpen = false;
+const pageOf = {};
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+
+const rec = id => (D.days[date] || {})[id] || {};
+const day = () => D.days[date] || (D.days[date] = {});
+const find = id => {
+  for (const z of D.zones) {
+    const i = z.items.find(x => x.id === id);
+    if (i) return i;
+  }
+};
+const allItems = () => D.zones.flatMap(z => z.items);
+const dfmt = v => v ? v.slice(8, 10) + '/' + v.slice(5, 7) + '/' + v.slice(2, 4) : '';
+
+function parseD(s) {
+  const d = s.replace(/\D/g, '');
+  if (!d) return '';
+  if (d.length < 5) return null;
+  const dd = +d.slice(0, 2), mm = +d.slice(2, 4), y = d.slice(4);
+  if (y.length === 1 || y.length === 3) return null;
+  let Y = +y;
+  const cy = new Date().getFullYear();
+  if (y.length === 2) {
+    Y = 2000 + Y;
+    if (Y > cy + 20 && 1957 + (+y) <= cy + 20) Y = 1957 + (+y);
+  } else if (Y > 2400) {
+    Y -= 543;
+  }
+  const v = String(Y).padStart(4, '0') + '-' + String(mm).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
+  const t = new Date(v + 'T00:00:00');
+  return isNaN(t) || t.getMonth() + 1 !== mm || t.getDate() !== dd ? null : v;
+}
+
+const dfield = (attr, val, label) => `
+  <div class="date-box">
+    <input class="dt" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปป" autocomplete="off" ${attr} value="${dfmt(val)}" aria-label="${label}">
+    <span class="cal-btn" aria-hidden="true">📅<input type="date" data-c ${attr} value="${esc(val)}" tabindex="-1"></span>
+  </div>`;
+
+const minD = it => [it.mfr, it.exp].filter(Boolean).sort()[0] || '';
+
+function alrt(it) {
+  const d = minD(it);
+  if (!d) return null;
+  const n = Math.round((Date.parse(d) - Date.parse(date)) / 864e5);
+  if (n > 2) return null;
+  return n < 0 ? { c: 'r', n, t: 'หมดอายุแล้ว' }
+       : n === 0 ? { c: 'r', n, t: 'หมดอายุวันนี้' }
+       : n === 1 ? { c: 'o', n, t: 'เหลือ 1 วัน' }
+       : { c: 'y', n, t: 'เหลือ 2 วัน' };
+}
+
+const flag = it => { const a = alrt(it); return a ? a.c : ''; };
+
+const stats = L => {
+  let t = 0, k = 0, y = 0, o = 0, r = 0;
+  L.forEach(i => {
+    t++;
+    if (rec(i.id).s) k++;
+    const f = flag(i);
+    if (f === 'y') y++;
+    else if (f === 'o') o++;
+    else if (f === 'r') r++;
+  });
+  return { t, k, y, o, r };
+};
+
+const flags = s =>
+  (s.r ? `<span class="pill r">หมดอายุ ${s.r}</span>` : '') +
+  (s.o ? `<span class="pill o">เหลือ 1 วัน ${s.o}</span>` : '') +
+  (s.y ? `<span class="pill y">เหลือ 2 วัน ${s.y}</span>` : '');
+
+const dot = L => {
+  let w = '';
+  L.forEach(i => {
+    const f = flag(i);
+    if (f === 'r') w = 'r';
+    else if (f === 'o' && w !== 'r') w = 'o';
+    else if (f === 'y' && !w) w = 'y';
+  });
+  return w ? `<i class="dot ${w}"></i>` : '';
+};
+
+function vis(it) {
+  const s = $('#q').value.trim().toLowerCase();
+  if (s && !it.name.toLowerCase().includes(s)) return false;
+  const r = rec(it.id);
+  return filt === 'todo' ? !r.s
+       : filt === 'done' ? !!r.s
+       : filt === 'warn' ? !!flag(it)
+       : true;
+}
+
+// Default directly to the first zone (ตู้ของแห้ง) so UI matches the attached design immediately
+const route = () => {
+  const h = location.hash.slice(1);
+  if (h === 'home') return { v: 'home' };
+  if (h === 'overview') return { v: 'ov' };
+  if (h.startsWith('z-')) {
+    const z = D.zones.find(x => x.id === h.slice(2));
+    if (z) return { v: 'z', z };
+  }
+  return { v: 'z', z: D.zones[0] };
+};
+
+let tt;
+function toast(m) {
+  const t = $('#toast');
+  t.textContent = m;
+  t.classList.add('on');
+  clearTimeout(tt);
+  tt = setTimeout(() => t.classList.remove('on'), 2400);
+}
+
+const statusSwitch = s => `
+  <div class="status-pair">
+    <button type="button" class="st-btn ok${s === 'ok' ? ' on' : ''}" data-a="ok" aria-pressed="${s === 'ok'}" aria-label="ผ่าน">✔</button>
+    <button type="button" class="st-btn no${s === 'no' ? ' on' : ''}" data-a="no" aria-pressed="${s === 'no'}" aria-label="ไม่ผ่าน">✖</button>
+  </div>`;
+
+function head() {
+  const S = stats(allItems());
+  if (document.activeElement !== $('#dt')) $('#dt').value = dfmt(date);
+  $('#dtc').value = date;
+  $('#tdBtn').hidden = date === TODAY;
+  $('#alerts').innerHTML = flags(S);
+  if (typeof updateSyncUI === 'function') updateSyncUI();
+}
+
+function syncNavScrollBtns() {
+  const navEl = $('#nav');
+  const prevBtn = $('#zPrev');
+  const nextBtn = $('#zNext');
+  if (!navEl || !prevBtn || !nextBtn) return;
+  const maxScroll = navEl.scrollWidth - navEl.clientWidth;
+  const hasOverflow = maxScroll > 3;
+  prevBtn.hidden = !hasOverflow;
+  nextBtn.hidden = !hasOverflow;
+  if (hasOverflow) {
+    prevBtn.disabled = navEl.scrollLeft <= 2;
+    nextBtn.disabled = navEl.scrollLeft >= maxScroll - 2;
+  }
+}
+
+function scrollActiveTabIntoView(smooth) {
+  const navEl = $('#nav');
+  const cur = navEl && navEl.querySelector('[aria-current="page"]');
+  if (!navEl || !cur) return;
+  const target = cur.offsetLeft - (navEl.clientWidth - cur.offsetWidth) / 2;
+  const clamped = Math.max(0, Math.min(navEl.scrollWidth - navEl.clientWidth, target));
+  if (smooth) navEl.scrollTo({ left: clamped, behavior: 'smooth' });
+  else navEl.scrollLeft = clamped;
+  setTimeout(syncNavScrollBtns, smooth ? 260 : 20);
+}
+
+function nav(R) {
+  const navEl = $('#nav');
+  const prevLeft = navEl ? navEl.scrollLeft : 0;
+  const tab = (h, label, on, sm) =>
+    `<a class="ztab" draggable="false" href="#${h}"${on ? ' aria-current="page"' : ''}>${label}${sm ? `<small>${sm}</small>` : ''}</a>`;
+
+  navEl.innerHTML =
+    D.zones.map(z => {
+      const s = stats(z.items);
+      return tab('z-' + z.id, esc(z.name) + dot(z.items), R.v === 'z' && R.z === z, s.k + '/' + s.t);
+    }).join('') +
+    tab('overview', 'ภาพรวม', R.v === 'ov') +
+    tab('home', 'สรุปโซน', R.v === 'home');
+
+  navEl.scrollLeft = prevLeft;
+  requestAnimationFrame(syncNavScrollBtns);
+}
+
+function seg(R) {
+  const L = R.v === 'z' ? R.z.items : allItems();
+  const c = {
+    all: L.length,
+    todo: L.filter(i => !rec(i.id).s).length,
+    warn: L.filter(i => flag(i)).length
+  };
+  $('#seg').innerHTML = [
+    ['all', 'ทั้งหมด'],
+    ['todo', 'ยังไม่ตรวจ'],
+    ['warn', 'แจ้งเตือน']
+  ].map(([k, t]) =>
+    `<button type="button" class="fpill" data-a="flt" data-v="${k}" aria-current="${filt === k}">${t}<small>${c[k]}</small></button>`
+  ).join('');
+}
+
+function itemCard(it, n) {
+  const r = rec(it.id);
+  const f = flag(it);
+  const s = r.s || '';
+  const arm = delArm === it.id;
+  const al = alrt(it);
+  const checker = r.a ? `<span class="ic-checker">ผู้ตรวจ: ${esc(r.a + (r.b ? ', ' + r.b : ''))}</span>` : '';
+  const alertBadge = al ? `<span class="ic-tag ${f}">${al.t}</span>` : '';
+
+  const titleHtml = edit
+    ? `<input class="white-box" data-f="name" value="${esc(it.name)}" aria-label="ชื่อสินค้า">`
+    : `<div class="ic-title">${esc(it.name)}</div>`;
+
+  const typeOptions = TYPES.concat(TYPES.includes(it.type) ? [] : [it.type])
+    .map(t => `<option${t === it.type ? ' selected' : ''}>${esc(t)}</option>`)
+    .join('');
+
+  const editControls = edit ? `
+    <div class="ic-edit-bar">
+      <button type="button" data-a="lot">+ เพิ่มล็อตสินค้านี้</button>
+      <button type="button" class="${arm ? 'arm' : ''}" data-a="del">${arm ? 'กดซ้ำเพื่อยืนยันลบ' : 'ลบรายการ'}</button>
+    </div>` : '';
+
+  return `
+  <article class="item-card ${s}${f ? ' ' + f : ''}" data-id="${it.id}" data-seq="${n}">
+    <div class="ic-head">
+      ${titleHtml}
+      <div class="ic-badges">${alertBadge}${checker}</div>
+    </div>
+    <div class="ic-mid">
+      <div class="field-col">
+        <span class="field-lbl">วันหมดอายุจากผู้ผลิต</span>
+        ${dfield('data-f="mfr"', it.mfr, 'วันหมดอายุจากผู้ผลิต')}
+      </div>
+      <div class="field-col">
+        <span class="field-lbl">วันหมดอายุ</span>
+        ${dfield('data-f="exp"', it.exp, 'วันหมดอายุ')}
+      </div>
+      <div class="field-col status-col">
+        ${statusSwitch(s)}
+      </div>
+    </div>
+    <div class="ic-bot">
+      <select class="white-box" data-f="type" aria-label="ประเภทการตรวจสอบ">${typeOptions}</select>
+      <input class="white-box" data-f="n" value="${esc(r.n || '')}" placeholder="หมายเหตุ" aria-label="หมายเหตุ">
+    </div>
+    ${editControls}
+  </article>`;
+}
+
+function renderZone(z) {
+  const s = stats(z.items);
+  $('#barTitle').textContent = z.name;
+  $('#barCount').textContent = 'ตรวจแล้ว ' + s.k + '/' + s.t;
+  $('#ed').textContent = edit ? '✔ เสร็จ' : '✎ แก้ไข';
+  $('#ed').classList.toggle('active', edit);
+  $('#addB').textContent = addOpen ? '✕ ปิด' : '+ เพิ่มสินค้า';
+  $('#addB').classList.toggle('active', addOpen);
+  $('#zbar').hidden = !edit;
+  $('#addP').hidden = !addOpen;
+  if (edit && document.activeElement !== $('#zn')) $('#zn').value = z.name;
+  $('#zdel').textContent = delArm === 'z' ? 'กดซ้ำเพื่อยืนยันลบโซน' : 'ลบโซนนี้';
+
+  const list = z.items.map((it, i) => [it, i + 1]).filter(([it]) => vis(it));
+  const P = Math.max(1, Math.ceil(list.length / PAGE));
+  const p = Math.min(Math.max(1, pageOf[z.id] || 1), P);
+  pageOf[z.id] = p;
+  const part = list.slice((p - 1) * PAGE, p * PAGE);
+
+  $('#cardList').innerHTML = part.length
+    ? part.map(([it, n]) => itemCard(it, n)).join('')
+    : `<div class="empty-state">${z.items.length ? 'ไม่พบสินค้าที่ตรงกับตัวกรอง' : 'ยังไม่มีสินค้าในโซนนี้ กด “+ เพิ่มสินค้า” ด้านบน'}</div>`;
+
+  $('#pj').innerHTML = Array.from({ length: P }, (_, i) =>
+    `<option value="${i + 1}"${i + 1 === p ? ' selected' : ''}>หน้า ${i + 1}/${P}</option>`
+  ).join('');
+  $('#pager').hidden = P < 2;
+  $('#pager [data-p="prev"]').disabled = p < 2;
+  $('#pager [data-p="next"]').disabled = p >= P;
+}
+
+function renderOverview() {
+  const S = stats(allItems());
+  $('#barTitle').textContent = 'ภาพรวมตารางทั้งหมด';
+  $('#barCount').textContent = 'ตรวจแล้ว ' + S.k + '/' + S.t;
+  const rows = [];
+  D.zones.forEach(z => {
+    const l = z.items.map((it, i) => [it, i + 1]).filter(([it]) => vis(it));
+    if (!l.length) return;
+    const s = stats(z.items);
+    rows.push(`<tr class="zr"><td colspan="9"><a href="#z-${z.id}">${esc(z.name)} ›</a> &nbsp;<span>(${s.k}/${s.t})</span></td></tr>`);
+    l.forEach(([it, n]) => {
+      const r = rec(it.id), f = flag(it), st = r.s || '', al = alrt(it);
+      rows.push(`<tr data-id="${it.id}" data-a="goto" data-z="${z.id}" class="${f}">
+        <td>${n}</td>
+        <td style="font-weight:600">${esc(it.name)}</td>
+        <td>${dfmt(it.mfr) || '-'}</td>
+        <td>${dfmt(it.exp) || '-'}${al ? ` <span class="ic-tag ${f}">${al.t}</span>` : ''}</td>
+        <td>${esc(it.type)}</td>
+        <td>${st === 'ok' ? '<b class="sok">✔</b>' : st === 'no' ? '<b class="sno">✖</b>' : ''}</td>
+        <td>${esc(r.n || '')}</td>
+        <td>${esc(r.a || '')}</td>
+        <td>${esc(r.b || '')}</td>
+      </tr>`);
+    });
+  });
+  $('#ob').innerHTML = rows.join('') || '<tr><td colspan="9" style="text-align:center;padding:24px">ไม่พบรายการสินค้า</td></tr>';
+}
+
+function renderHome() {
+  const S = stats(allItems());
+  $('#barTitle').textContent = 'สรุปโซนและการแจ้งเตือน';
+  $('#barCount').textContent = 'ตรวจแล้ว ' + S.k + '/' + S.t;
+
+  const L = [];
+  D.zones.forEach(z => z.items.forEach(it => {
+    const a = alrt(it);
+    if (a) L.push({ it, z, a });
+  }));
+  L.sort((p, q) => p.a.n - q.a.n);
+
+  $('#alist').innerHTML = L.length
+    ? L.map(({ it, z, a }) => `
+      <div class="al-card ${a.c}" data-a="goto" data-z="${z.id}" data-id="${it.id}" role="button" tabindex="0">
+        <div>
+          <b>${esc(it.name)}</b>
+          <div style="font-size:13px;opacity:0.85">${esc(z.name)} · หมด ${dfmt(minD(it))}</div>
+        </div>
+        <b>${a.t}</b>
+      </div>`).join('')
+    : '<div class="empty-state" style="padding:16px">ไม่มีสินค้าใกล้หมดอายุหรือหมดอายุในวันที่เลือก ✓</div>';
+
+  $('#cards').innerHTML = D.zones.map(z => {
+    const s = stats(z.items);
+    return `<a class="zcard" href="#z-${z.id}">
+      <b>${esc(z.name)} ${dot(z.items)}</b>
+      <span style="font-size:13px;color:var(--muted)">ตรวจแล้ว ${s.k}/${s.t} รายการ</span>
+      <div class="bar"><i style="width:${s.t ? (s.k / s.t * 100) : 0}%"></i></div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">${flags(s)}</div>
+    </a>`;
+  }).join('') + `<button type="button" class="zcard" data-a="zadd"><b>+ เพิ่มโซนใหม่</b><span style="font-size:13px;color:var(--muted)">สร้างตู้หรือจุดเก็บสินค้าเพิ่ม</span></button>`;
+}
+
+function render() {
+  TODAY = todayStr();
+  const R = route();
+  $('.app-shell').classList.toggle('is-wide', R.v === 'ov');
+  head();
+  nav(R);
+
+  $('#zoneActions').hidden = R.v !== 'z';
+  $('#tools').hidden = R.v === 'home';
+  $('#vZone').hidden = R.v !== 'z';
+  $('#vOv').hidden = R.v !== 'ov';
+  $('#vHome').hidden = R.v !== 'home';
+
+  if (R.v !== 'z') {
+    $('#pager').hidden = true;
+    $('#addP').hidden = true;
+    $('#zbar').hidden = true;
+  }
+
+  if (R.v === 'home') renderHome();
+  else {
+    seg(R);
+    if (R.v === 'z') renderZone(R.z);
+    else renderOverview();
+  }
+}
+
+const resetPages = () => { for (const k in pageOf) delete pageOf[k]; };
+
+function applyDate(t, v) {
+  const card = t.closest('[data-id]');
+  if (card) {
+    const it = find(card.dataset.id);
+    if (it) {
+      it[t.dataset.f] = v;
+      if (t.dataset.f === 'mfr') delete it.mfrRaw;
+      if (t.dataset.f === 'exp') delete it.expRaw;
+      save();
+      render();
+    }
+  } else {
+    date = v || todayStr();
+    render();
+  }
+}
+
+function addItem() {
+  const R = route();
+  if (R.v !== 'z') return;
+  const n = $('#aN').value.trim();
+  if (!n) { toast('กรุณาพิมพ์ชื่อสินค้าก่อน'); $('#aN').focus(); return; }
+  const it = { id: nid(), name: n, type: $('#aT').value, mfr: '', exp: '' };
+  R.z.items.push(it);
+  save();
+  $('#aN').value = '';
+  filt = 'all';
+  $('#q').value = '';
+  pageOf[R.z.id] = Math.ceil(R.z.items.length / PAGE);
+  render();
+  toast('เพิ่ม “' + n + '” เรียบร้อยแล้ว');
+  $('#aN').focus();
+}
+
+function addZone() {
+  const n = $('#zN').value.trim();
+  if (!n) { toast('กรุณาพิมพ์ชื่อโซนก่อน'); $('#zN').focus(); return; }
+  const z = { id: nid(), name: n, items: [] };
+  D.zones.push(z);
+  save();
+  $('#zN').value = '';
+  $('#zP').hidden = true;
+  location.hash = 'z-' + z.id;
+  toast('เพิ่มโซน “' + n + '” เรียบร้อยแล้ว');
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (!b) return;
+  const a = b.dataset.a;
+  const R = route();
+  const holder = b.closest('[data-id]');
+  const id = holder && holder.dataset.id;
+
+  if (delArm && a !== 'del' && a !== 'zdel') { delArm = null; render(); }
+
+  if (a === 'td') {
+    date = todayStr();
+    render();
+  } else if (a === 'ok' || a === 'no') {
+    if (!(D.c1 || '').trim()) {
+      $('#c1').focus();
+      toast('กรุณาใส่ชื่อผู้ตรวจ 1 ด้านบนก่อนกดตรวจ');
+      return;
+    }
+    const r = day()[id] || (day()[id] = {});
+    if (r.s === a) {
+      delete r.s;
+      r.a = '';
+      r.b = '';
+    } else {
+      r.s = a;
+      r.a = D.c1.trim();
+      r.b = (D.c2 || '').trim();
+    }
+    save();
+    render();
+    if (a === 'no' && r.s === 'no' && !r.n) {
+      const f = document.querySelector(`[data-id="${id}"] [data-f="n"]`);
+      if (f) { f.focus(); toast('ระบุหมายเหตุสำหรับรายการที่ไม่ผ่าน'); }
+    }
+  } else if (a === 'pg' && R.v === 'z') {
+    const c = pageOf[R.z.id] || 1;
+    pageOf[R.z.id] = b.dataset.p === 'prev' ? c - 1 : b.dataset.p === 'next' ? c + 1 : +b.dataset.p;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (a === 'flt') {
+    filt = b.dataset.v;
+    resetPages();
+    render();
+  } else if (a === 'edit') {
+    edit = !edit;
+    delArm = null;
+    render();
+  } else if (a === 'add') {
+    addOpen = !addOpen;
+    render();
+    if (addOpen) $('#aN').focus();
+  } else if (a === 'addok') {
+    addItem();
+  } else if (a === 'lot' && R.v === 'z') {
+    const z = R.z, idx = z.items.findIndex(x => x.id === id), s = z.items[idx];
+    const n = { id: nid(), name: s.name, type: s.type, mfr: '', exp: '' };
+    z.items.splice(idx + 1, 0, n);
+    save();
+    render();
+    toast('เพิ่มการ์ดล็อตใหม่แล้ว');
+  } else if (a === 'del' && R.v === 'z') {
+    if (delArm !== id) { delArm = id; render(); return; }
+    R.z.items = R.z.items.filter(x => x.id !== id);
+    delArm = null;
+    save();
+    render();
+  } else if (a === 'zdel' && R.v === 'z') {
+    if (D.zones.length < 2) { toast('ต้องมีอย่างน้อย 1 โซน'); return; }
+    if (delArm !== 'z') { delArm = 'z'; render(); return; }
+    D.zones = D.zones.filter(x => x !== R.z);
+    delArm = null;
+    edit = false;
+    save();
+    location.hash = 'z-' + D.zones[0].id;
+    render();
+  } else if (a === 'zadd') {
+    const p = $('#zP');
+    p.hidden = !p.hidden;
+    if (!p.hidden) $('#zN').focus();
+  } else if (a === 'zok') {
+    addZone();
+  } else if (a === 'goto') {
+    const z = D.zones.find(x => x.id === b.dataset.z);
+    const gid = b.dataset.id || id;
+    if (!z) return;
+    filt = 'all';
+    $('#q').value = '';
+    resetPages();
+    pageOf[z.id] = Math.floor(z.items.findIndex(x => x.id === gid) / PAGE) + 1;
+    if (location.hash === '#z-' + z.id) render();
+    else location.hash = 'z-' + z.id;
+    setTimeout(() => {
+      const el = document.querySelector(`.item-card[data-id="${gid}"]`);
+      if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }, 120);
+  }
+});
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'q') { resetPages(); render(); return; }
+  if (t.classList.contains('dt')) {
+    const d = t.value.replace(/\D/g, '').slice(0, 8);
+    let s = d.slice(0, 2);
+    if (d.length > 2) s += '/' + d.slice(2, 4);
+    if (d.length > 4) s += '/' + d.slice(4);
+    t.value = s;
+    return;
+  }
+  if (t.id === 'c1' || t.id === 'c2') {
+    D[t.id] = t.value;
+    save();
+    return;
+  }
+  if (t.id === 'zn') {
+    const z = route().z;
+    if (z) {
+      z.name = t.value;
+      save();
+      nav(route());
+      $('#barTitle').textContent = t.value;
+    }
+    return;
+  }
+  if (t.dataset.c !== undefined) return;
+  const f = t.dataset.f, card = t.closest('[data-id]');
+  if (!f || !card) return;
+  if (f === 'n') {
+    const r = day()[card.dataset.id] || (day()[card.dataset.id] = {});
+    r.n = t.value;
+  } else {
+    const it = find(card.dataset.id);
+    if (it) it[f] = t.value;
+  }
+  save();
+});
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.classList.contains('dt')) {
+    const v = parseD(t.value), card = t.closest('[data-id]');
+    if (v === null) {
+      toast('รูปแบบวันที่ไม่ถูกต้อง พิมพ์เป็น วว/ดด/ปป เช่น 11/12/26');
+      t.value = dfmt(card ? (find(card.dataset.id) || {})[t.dataset.f] : date);
+      return;
+    }
+    applyDate(t, v);
+    return;
+  }
+  if (t.dataset.c !== undefined) {
+    applyDate(t, t.value);
+    return;
+  }
+  if (t.id === 'pj') {
+    const R = route();
+    if (R.v === 'z') {
+      pageOf[R.z.id] = +t.value;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    return;
+  }
+  if (t.dataset.f === 'type') render();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.classList.contains('dt')) e.target.blur();
+  if (e.key === 'Enter' && e.target.id === 'aN') addItem();
+  if (e.key === 'Enter' && e.target.id === 'zN') addZone();
+  if (e.key === 'Enter' && e.target.dataset.a === 'goto') e.target.click();
+});
+
+window.addEventListener('hashchange', () => {
+  delArm = null;
+  edit = false;
+  addOpen = false;
+  render();
+  scrollActiveTabIntoView(true);
+  window.scrollTo(0, 0);
+});
+
+window.addEventListener('resize', syncNavScrollBtns);
+
+{
+  const navEl = $('#nav');
+  let isDown = false, startX = 0, startLeft = 0, moved = false;
+
+  navEl.addEventListener('scroll', syncNavScrollBtns, { passive: true });
+
+  navEl.addEventListener('wheel', e => {
+    if (navEl.scrollWidth <= navEl.clientWidth + 2) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      navEl.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
+
+  navEl.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    isDown = true;
+    moved = false;
+    startX = e.clientX;
+    startLeft = navEl.scrollLeft;
+    navEl.classList.add('dragging');
+  });
+
+  window.addEventListener('pointermove', e => {
+    if (!isDown) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 5) moved = true;
+    if (moved) navEl.scrollLeft = startLeft - dx;
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!isDown) return;
+    isDown = false;
+    navEl.classList.remove('dragging');
+  });
+
+  navEl.addEventListener('click', e => {
+    if (moved) {
+      e.preventDefault();
+      e.stopPropagation();
+      moved = false;
+    }
+  }, true);
+}
+
+$('#aT').innerHTML = TYPES.map(t => `<option>${t}</option>`).join('');
+$('#c1').value = D.c1 || '';
+$('#c2').value = D.c2 || '';
+
+/* Google Sheet Sync Integration (Pre-linked 1-Click Daily Sync) */
+const SHEET_ID = '123Vui7AS7MiJBx_ZLlORHueulNChsjNjf2wKH3ZywBA';
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/123Vui7AS7MiJBx_ZLlORHueulNChsjNjf2wKH3ZywBA/edit?usp=sharing';
+const GVIZ_BASE = SHEET_URL.split('/edit')[0] + '/gviz/tq';
+const _LEGACY_GS_ID = 'AKfycbzfGuwTQd_OnaJNJo_cT3c4axIXU1wF5WuRMBFAfZNCgiIm4o4erLQl4OA-DV27qvpS';
+const _LEGACY_GS_API = 'https://script.google.com/macros/s/AKfycbzfGuwTQd_OnaJNJo_cT3c4axIXU1wF5WuRMBFAfZNCgiIm4o4erLQl4OA-DV27qvpS/exec';
+const GS_DEPLOY_ID = 'AKfycbwlzwCeHZz_s78raLDidQpYBatgqxWX3hn4CIjTvJa_Z2YrqP3TbIg6gAd3Eb2qicqt';
+const DEFAULT_GS_API = _LEGACY_GS_API.replace(_LEGACY_GS_ID, GS_DEPLOY_ID);
+const HIST_SHEET = 'ประวัติรายวัน';
+
+function normalizeGsApi(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (/^AKfycb[\w-]+$/.test(s)) return _LEGACY_GS_API.replace(_LEGACY_GS_ID, s);
+  return s;
+}
+
+const APPS_SCRIPT_CODE = `var SHEET_ID = '123Vui7AS7MiJBx_ZLlORHueulNChsjNjf2wKH3ZywBA';
+function getSS() {
+  return SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SHEET_ID);
+}
+
+function doGet(e) {
+  var out;
+  try {
+    var ss = getSS();
+    var sum = ss.getSheetByName('แจ้งเตือนวันหมดอายุ');
+    var chk = sum ? sum.getRange('C2').getDisplayValue() : '';
+    var zones = [];
+    ss.getSheets().forEach(function(sh) {
+      var nm = sh.getName();
+      if (nm === 'แจ้งเตือนวันหมดอายุ' || nm === 'วิธีใช้' || nm === 'ตัวเลือก') return;
+      var last = sh.getLastRow();
+      var vals = last >= 5 ? sh.getRange(5, 1, last - 4, 9).getDisplayValues() : [];
+      var rows = vals.filter(function(r) {
+        return r[1] && String(r[0]).indexOf('จะต้องมีการตรวจเช็ค') !== 0 && String(r[1]).indexOf('จะต้องมีการตรวจเช็ค') !== 0;
+      });
+      zones.push({ name: nm, rows: rows });
+    });
+    out = { ok: true, checkDate: chk, zones: zones };
+  } catch (err) {
+    out = { ok: false, error: String(err) };
+  }
+  var cb = e && e.parameter && e.parameter.callback;
+  if (cb) {
+    return ContentService.createTextOutput(cb + '(' + JSON.stringify(out) + ');')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(JSON.stringify(out))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var out;
+  try {
+    var body = JSON.parse(e.postData.contents);
+    var ss = getSS();
+    var sum = ss.getSheetByName('แจ้งเตือนวันหมดอายุ');
+    if (sum && body.checkDate) sum.getRange('C2').setValue(body.checkDate);
+    (body.zones || []).forEach(function(z) {
+      var sh = ss.getSheetByName(z.name) || ss.getSheetByName(z.name.replace(/ /g, '_')) || ss.getSheetByName(z.name.replace(/_/g, ' '));
+      if (!sh) sh = ss.insertSheet(z.name);
+      var maxR = Math.max(sh.getLastRow(), 5 + z.rows.length + 10);
+      if (maxR >= 5) sh.getRange(5, 1, maxR - 4, 9).clearContent();
+      if (z.rows.length) sh.getRange(5, 1, z.rows.length, 9).setValues(z.rows);
+    });
+    out = { ok: true, updatedAt: new Date().toISOString() };
+  } catch (err) {
+    out = { ok: false, error: String(err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+if (!D.gsLinkedV3 || !D.gsApi || String(D.gsApi).includes('zPythonSafez')) {
+  D.gsApi = DEFAULT_GS_API;
+  D.gsAuto = true;
+  D.gsAutoPull = true;
+  D.gsLinkedV3 = 1;
+} else {
+  D.gsApi = normalizeGsApi(D.gsApi);
+}
+if (!D.sheetHist || typeof D.sheetHist !== 'object') D.sheetHist = {};
+
+$('#gsCode').textContent = APPS_SCRIPT_CODE;
+$('#gsUrl').value = D.gsApi || '';
+$('#gsAuto').checked = !!D.gsAuto;
+$('#gsAutoPull').checked = !!D.gsAutoPull;
+
+function updateSyncUI() {
+  const lbl = '⬆ บันทึก ' + dfmt(date);
+  if ($('#onePushBtn') && !$('#onePushBtn').disabled) $('#onePushBtn').textContent = lbl;
+  if ($('#gsPushBtn') && !$('#gsPushBtn').disabled) $('#gsPushBtn').textContent = lbl;
+}
+
+function setGsStatus(msg, state) {
+  const box = $('#gsStatus');
+  const dot = $('#gsDot');
+  const mini = $('#gsMiniTxt');
+  if (box) {
+    box.textContent = msg;
+    box.className = 'gs-status-box' + (state === 'ok' ? ' ok' : state === 'err' ? ' err' : '');
+  }
+  if (dot) {
+    dot.className = 'gs-dot' + (state ? ' ' + state : (D.gsApi ? ' ok' : ''));
+  }
+  if (mini) mini.textContent = msg;
+}
+
+if (D.gsLastSync) {
+  setGsStatus('เชื่อมต่อแล้ว · ซิงก์ล่าสุดเมื่อ ' + D.gsLastSync, 'ok');
+} else {
+  setGsStatus('เชื่อมต่อ Google Sheet แล้ว · กดปุ่มเดียวเพื่อดึงหรือบันทึกข้อมูลรายวัน', 'ok');
+}
+
+function copyText(str, okMsg) {
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast(okMsg); }
+    catch (err) { toast('คัดลอกไม่สำเร็จ กรุณาเลือกข้อความแล้วคัดลอกเอง'); }
+    ta.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(str).then(() => toast(okMsg)).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+function parseSheetDate(raw, refIso) {
+  if (raw == null) return '';
+  const s = String(raw).trim();
+  if (!s || s === '-' || s === 'ตามสภาพ') return '';
+  if (s === 'สิ้นวัน') return refIso || date;
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  const gm = s.match(/^Date\((\d+),(\d+),(\d+)/);
+  if (gm) {
+    const y = +gm[1], m = +gm[2] + 1, d = +gm[3];
+    return String(y).padStart(4, '0') + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  }
+  const p = parseD(s);
+  return p || '';
+}
+
+const normZ = s => String(s || '').replace(/_/g, ' ').trim().toLowerCase();
+
+function applyHistorySheet(histRows) {
+  if (!Array.isArray(histRows)) return;
+  const byDate = {};
+  histRows.forEach(r => {
+    const c0 = String(r[0] || '').trim();
+    if (!c0 || c0 === 'วันที่ตรวจ') return;
+    const iso = parseSheetDate(c0, '');
+    if (!iso) return;
+    if (!byDate[iso]) byDate[iso] = [];
+    byDate[iso].push(Array.from({ length: 9 }, (_, i) => String(r[i] == null ? '' : r[i])));
+  });
+
+  D.sheetHist = Object.assign({}, D.sheetHist || {}, byDate);
+
+  Object.keys(byDate).forEach(iso => {
+    const dayRec = D.days[iso] || (D.days[iso] = {});
+    byDate[iso].forEach(r => {
+      const nm = String(r[1] || '').trim();
+      const zTag = String(r[2] || '').trim();
+      const stRaw = String(r[5] || '').trim();
+      const note = String(r[6] || '').trim();
+      const a1 = String(r[7] || '').trim();
+      const a2 = String(r[8] || '').trim();
+      const st = stRaw === '✔' || stRaw === '/' ? 'ok' : (stRaw === '✖' || stRaw === 'X' || stRaw === 'x') ? 'no' : '';
+      if (!st && !note && !a1 && !a2) return;
+
+      const m = zTag.match(/^(.*?)\s*#(\d+)$/);
+      let targetItem = null;
+      if (m) {
+        const z = D.zones.find(x => normZ(x.name) === normZ(m[1]) || normZ(x.sheetName) === normZ(m[1]));
+        const idx = (+m[2]) - 1;
+        if (z && z.items[idx] && z.items[idx].name === nm) targetItem = z.items[idx];
+        else if (z) targetItem = z.items.find(it => it.name === nm);
+      }
+      if (targetItem) {
+        dayRec[targetItem.id] = { s: st || undefined, n: note, a: a1, b: a2 };
+      }
+    });
+  });
+}
+
+function applyImportedZones(zonesData, importedCheckDate) {
+  const chkIso = parseSheetDate(importedCheckDate, '') || date;
+  const dayRec = D.days[chkIso] || (D.days[chkIso] = {});
+  let foundC1 = '', foundC2 = '';
+
+  const histEntry = zonesData.find(zd => normZ(zd.name) === normZ(HIST_SHEET));
+  const zoneEntries = zonesData.filter(zd => normZ(zd.name) !== normZ(HIST_SHEET));
+
+  zoneEntries.forEach(zd => {
+    if (!zd.rows || !zd.rows.length) return;
+    let z = D.zones.find(x => normZ(x.name) === normZ(zd.name) || normZ(x.sheetName) === normZ(zd.name));
+    if (!z) {
+      z = { id: nid(), name: zd.name.replace(/_/g, ' '), sheetName: zd.name, items: [] };
+      D.zones.push(z);
+    } else {
+      z.sheetName = zd.name;
+    }
+    const prevItems = z.items || [];
+    z.items = zd.rows.map((r, idx) => {
+      const prev = prevItems[idx];
+      const id = prev ? prev.id : nid();
+      const nm = String(r[1] || '').trim();
+      const rawMfr = String(r[2] == null ? '' : r[2]).trim();
+      const rawExp = String(r[3] == null ? '' : r[3]).trim();
+      const mfr = parseSheetDate(rawMfr, chkIso);
+      const exp = parseSheetDate(rawExp, chkIso);
+      const tp = String(r[4] || '-').trim() || '-';
+      const stRaw = String(r[5] || '').trim();
+      const note = String(r[6] || '').trim();
+      const a1 = String(r[7] || '').trim();
+      const a2 = String(r[8] || '').trim();
+      const st = stRaw === '✔' || stRaw === '/' ? 'ok' : (stRaw === '✖' || stRaw === 'X' || stRaw === 'x') ? 'no' : '';
+      if (a1 && !foundC1) foundC1 = a1;
+      if (a2 && !foundC2) foundC2 = a2;
+      if (st || note || a1 || a2) {
+        dayRec[id] = { s: st || undefined, n: note, a: a1, b: a2 };
+      }
+      const itemObj = { id, name: nm, type: tp, mfr, exp };
+      if (!mfr && rawMfr) itemObj.mfrRaw = rawMfr;
+      if ((!exp && rawExp) || rawExp === 'สิ้นวัน') itemObj.expRaw = rawExp;
+      return itemObj;
+    });
+  });
+
+  if (histEntry && histEntry.rows) {
+    applyHistorySheet(histEntry.rows);
+  }
+
+  if (foundC1 && !(D.c1 || '').trim()) { D.c1 = foundC1; $('#c1').value = foundC1; }
+  if (foundC2 && !(D.c2 || '').trim()) { D.c2 = foundC2; $('#c2').value = foundC2; }
+}
+
+function parseCsvText(text) {
+  const rows = [];
+  let row = [], cur = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) {
+      if (ch === '"' && text[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else cur += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\r') {}
+      else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else cur += ch;
+    }
+  }
+  if (cur.length || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+
+function extractZoneRowsFromMatrix(rawRows, zoneName, headerLabels) {
+  const hdrJoin = (headerLabels || '') + ' ' + ((rawRows[0] || []).join(' '));
+  if (normZ(zoneName) !== normZ('แจ้งเตือนวันหมดอายุ') && hdrJoin.includes('แจ้งเตือนวันหมดอายุสินค้าภายในสาขา')) {
+    return null;
+  }
+  let chk = '';
+  if (rawRows[0] && rawRows[0][8]) chk = String(rawRows[0][8]);
+  if (!chk && headerLabels) {
+    const dm = headerLabels.match(/\b(\d{1,2}\/\d{1,2}\/\d{2,4}|\d{4}-\d{2}-\d{2})\b/);
+    if (dm) chk = dm[1];
+  }
+  const dataRows = rawRows.filter(r => {
+    const c0 = String(r[0] || '').trim();
+    const c1 = String(r[1] || '').trim();
+    if (!c1) return false;
+    if (c0 === 'ลำดับ' || c1 === 'ชื่อสินค้า' || normZ(c1) === normZ(zoneName)) return false;
+    if (c0.startsWith('จะต้องมีการตรวจเช็ค') || c1.startsWith('จะต้องมีการตรวจเช็ค')) return false;
+    if (c1.startsWith('หมดอายุแล้ว') || c1.startsWith('สรุปแยกตามตู้')) return false;
+    return true;
+  });
+  return { name: zoneName, checkDate: chk, rows: dataRows };
+}
+
+async function csvFetchZone(zoneName) {
+  const url = GVIZ_BASE + '?tqx=out:csv&sheet=' + encodeURIComponent(zoneName) + '&t=' + Date.now();
+  const res = await fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' });
+  if (!res.ok) throw new Error('csv_http');
+  const txt = await res.text();
+  if (!txt || txt.trim().startsWith('<!DOCTYPE') || txt.trim().startsWith('<html')) throw new Error('csv_html');
+  const parsed = extractZoneRowsFromMatrix(parseCsvText(txt), zoneName, '');
+  if (!parsed) throw new Error('wrong_sheet');
+  return parsed;
+}
+
+let gvizSeq = 0;
+function gvizFetchZone(zoneName) {
+  return new Promise((resolve, reject) => {
+    const cb = 'gsCb' + (++gvizSeq) + 't' + Date.now();
+    const sc = document.createElement('script');
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error('timeout'));
+    }, 6500);
+
+    function cleanup() {
+      clearTimeout(timer);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (sc.parentNode) sc.parentNode.removeChild(sc);
+    }
+
+    window[cb] = resp => {
+      cleanup();
+      if (!resp || resp.status === 'error' || !resp.table) {
+        reject(new Error('gviz_error'));
+        return;
+      }
+      const colLabels = (resp.table.cols || []).map(c => (c && c.label) || '').join(' ');
+      const rawRows = (resp.table.rows || []).map(row =>
+        (row.c || []).map(cell => (cell ? (cell.f != null ? cell.f : cell.v) : ''))
+      );
+      const parsed = extractZoneRowsFromMatrix(rawRows, zoneName, colLabels);
+      if (!parsed) {
+        reject(new Error('wrong_sheet'));
+        return;
+      }
+      resolve(parsed);
+    };
+
+    sc.onerror = () => { cleanup(); reject(new Error('network')); };
+    sc.src = GVIZ_BASE + '?tqx=responseHandler:' + cb + '&sheet=' + encodeURIComponent(zoneName);
+    document.head.appendChild(sc);
+  });
+}
+
+function jsonpFetchApi(api) {
+  return new Promise((resolve, reject) => {
+    const cb = 'gsApiCb' + (++gvizSeq) + 't' + Date.now();
+    const sc = document.createElement('script');
+    const timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 4500);
+    function cleanup() {
+      clearTimeout(timer);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (sc.parentNode) sc.parentNode.removeChild(sc);
+    }
+    window[cb] = data => { cleanup(); resolve(data); };
+    sc.onerror = () => { cleanup(); reject(new Error('jsonp_err')); };
+    sc.src = api + (api.includes('?') ? '&' : '?') + 'action=read&callback=' + cb + '&t=' + Date.now();
+    document.head.appendChild(sc);
+  });
+}
+
+async function fetchSingleZoneAnyName(z) {
+  const candidates = Array.from(new Set([
+    z.sheetName,
+    z.name,
+    z.name.replace(/ /g, '_'),
+    z.name.replace(/_/g, ' ')
+  ].filter(Boolean)));
+
+  for (const nm of candidates) {
+    try { return await csvFetchZone(nm); } catch (e) {}
+  }
+  for (const nm of candidates) {
+    try { return await gvizFetchZone(nm); } catch (e) {}
+  }
+  throw new Error('zone_unavailable');
+}
+
+function setPullBusy(busy) {
+  ['#onePullBtn', '#gsPullBtn'].forEach(sel => {
+    const el = $(sel);
+    if (!el) return;
+    el.disabled = busy;
+    el.textContent = busy ? '⏳ กำลังดึงข้อมูล...' : '⬇ ดึงข้อมูลชีต';
+  });
+}
+
+function setPushBusy(busy) {
+  ['#onePushBtn', '#gsPushBtn'].forEach(sel => {
+    const el = $(sel);
+    if (!el) return;
+    el.disabled = busy;
+    el.textContent = busy ? '⏳ กำลังบันทึก...' : ('⬆ บันทึก ' + dfmt(date));
+  });
+}
+
+let cspBlocked = false;
+document.addEventListener('securitypolicyviolation', () => {
+  cspBlocked = true;
+});
+
+async function pullFromSheet(silent) {
+  setPullBusy(true);
+  setGsStatus('กำลังดึงข้อมูลล่าสุดจาก Google Sheet...', 'busy');
+  let scriptErrMsg = '';
+  try {
+    const api = (D.gsApi || '').trim();
+    let loaded = false;
+
+    if (api) {
+      try {
+        const url = api + (api.includes('?') ? '&' : '?') + 'action=read&t=' + Date.now();
+        const res = await fetch(url, {
+          method: 'GET',
+          mode: 'cors',
+          credentials: 'omit',
+          redirect: 'follow',
+          cache: 'no-store'
+        });
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.zones) && json.zones.length) {
+          applyImportedZones(json.zones, json.checkDate);
+          loaded = true;
+        } else if (json && json.error) {
+          scriptErrMsg = String(json.error);
+        }
+      } catch (apiErr) {
+        try {
+          const jsonp = await jsonpFetchApi(api);
+          if (jsonp && jsonp.ok && Array.isArray(jsonp.zones) && jsonp.zones.length) {
+            applyImportedZones(jsonp.zones, jsonp.checkDate);
+            loaded = true;
+          } else if (jsonp && jsonp.error) {
+            scriptErrMsg = String(jsonp.error);
+          }
+        } catch (jpErr) {}
+      }
+    }
+
+    if (!loaded) {
+      const settled = await Promise.allSettled(D.zones.map(z => fetchSingleZoneAnyName(z)));
+      const okZones = settled.filter(s => s.status === 'fulfilled' && s.value).map(s => s.value);
+      if (!okZones.length) throw new Error('all_failed');
+
+      try {
+        const histRes = await csvFetchZone(HIST_SHEET).catch(() => gvizFetchZone(HIST_SHEET));
+        if (histRes && histRes.rows && histRes.rows.length) okZones.push(histRes);
+      } catch (hErr) {}
+
+      const chk = (okZones.find(r => r && r.checkDate) || {}).checkDate || '';
+      applyImportedZones(okZones, chk);
+      loaded = true;
+    }
+
+    const stamp = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+    D.gsLastSync = stamp;
+    save(true);
+    render();
+    setGsStatus('ดึงข้อมูลจาก Google Sheet สำเร็จเมื่อ ' + stamp, 'ok');
+    if (!silent) toast('ดึงข้อมูลล่าสุดจาก Google Sheet เรียบร้อย');
+  } catch (err) {
+    if (cspBlocked) {
+      setGsStatus(
+        'เวอร์ชันออนไลน์นี้ถูกระบบความปลอดภัยบล็อกการเชื่อมต่อภายนอก จึงดึงข้อมูลจาก Google Sheet ไม่ได้ — ข้อมูลเช็คลิสต์ยังบันทึกในเครื่องนี้ตามปกติ',
+        'err'
+      );
+      if (!silent) toast('ซิงก์ Google Sheet ใช้ไม่ได้บนเวอร์ชันออนไลน์');
+    } else if (scriptErrMsg) {
+      setGsStatus('Apps Script แจ้งข้อผิดพลาด: ' + scriptErrMsg, 'err');
+      if (!silent) toast('พบข้อผิดพลาดจากโค้ด Apps Script');
+    } else {
+      setGsStatus(
+        'ยังเชื่อมต่อไม่ได้: (1) หากกำลังดูในหน้าต่าง Preview ข้างแชท ให้กดปุ่ม Download (⬇ มุมขวาบน) ไปเปิดใน Chrome/Safari (2) เช็คใน Apps Script ว่าเลือกผู้มีสิทธิ์เข้าถึงเป็น "ทุกคน (Anyone)" ตัวล่างสุด (ไม่ใช่ "ทุกคนที่มีบัญชี Google") และแชร์ชีตเป็น "ทุกคนที่มีลิงก์"',
+        'err'
+      );
+      if (!silent) toast('แนะนำกด Download แอปไปเปิดในเบราว์เซอร์จริง หรือเช็คสิทธิ์ Anyone');
+    }
+  } finally {
+    setPullBusy(false);
+  }
+}
+
+function buildDailyHistoryRows() {
+  const todayRows = [];
+  D.zones.forEach(z => {
+    z.items.forEach((it, idx) => {
+      const r = rec(it.id);
+      const stSym = r.s === 'ok' ? '✔' : r.s === 'no' ? '✖' : '';
+      const mfrDisp = dfmt(it.mfr) || it.mfrRaw || '-';
+      const expDisp = (it.expRaw === 'สิ้นวัน' && it.exp === date) ? 'สิ้นวัน' : (dfmt(it.exp) || it.expRaw || '-');
+      todayRows.push([
+        date,
+        it.name,
+        z.name + ' #' + (idx + 1),
+        mfrDisp,
+        expDisp,
+        stSym,
+        r.n || '',
+        r.a || (stSym ? (D.c1 || '').trim() : ''),
+        r.b || (stSym ? (D.c2 || '').trim() : '')
+      ]);
+    });
+  });
+
+  if (!D.sheetHist) D.sheetHist = {};
+  D.sheetHist[date] = todayRows;
+
+  const sortedDates = Object.keys(D.sheetHist).sort().slice(-45);
+  const kept = {};
+  const merged = [
+    ['วันที่ตรวจ', 'ชื่อสินค้า', 'โซน (#ลำดับ)', 'วันหมดอายุผู้ผลิต', 'วันหมดอายุ', 'สถานะ', 'หมายเหตุ', 'ผู้ตรวจ 1', 'ผู้ตรวจ 2']
+  ];
+  sortedDates.forEach(dKey => {
+    kept[dKey] = D.sheetHist[dKey];
+    (D.sheetHist[dKey] || []).forEach(row => {
+      merged.push(Array.from({ length: 9 }, (_, i) => String(row[i] == null ? '' : row[i])));
+    });
+  });
+  D.sheetHist = kept;
+  return merged;
+}
+
+async function pushToSheet(silent) {
+  const api = normalizeGsApi(D.gsApi);
+  if (!api) {
+    if (!silent) {
+      $('#gsModal').hidden = false;
+      setGsStatus('กรุณาวาง Apps Script Web App URL ก่อนบันทึก', 'err');
+      $('#gsUrl').focus();
+    }
+    return;
+  }
+  setPushBusy(true);
+  setGsStatus('กำลังบันทึกข้อมูลวันที่ ' + dfmt(date) + ' ลง Google Sheet...', 'busy');
+
+  const zonePayloads = D.zones.map(z => ({
+    name: z.sheetName || z.name,
+    rows: z.items.map((it, i) => {
+      const r = rec(it.id);
+      const mfrCell = it.mfr || it.mfrRaw || '';
+      const expCell = it.exp || (it.expRaw && it.expRaw !== 'สิ้นวัน' ? it.expRaw : '');
+      return [
+        i + 1,
+        it.name,
+        mfrCell,
+        expCell,
+        it.type || '-',
+        r.s === 'ok' ? '✔' : r.s === 'no' ? '✖' : '',
+        r.n || '',
+        r.a || '',
+        r.b || ''
+      ];
+    })
+  }));
+
+  zonePayloads.push({
+    name: HIST_SHEET,
+    rows: buildDailyHistoryRows()
+  });
+
+  const payload = {
+    action: 'write',
+    sheetId: SHEET_ID,
+    checkDate: date,
+    isoDate: date,
+    zones: zonePayloads
+  };
+
+  const bodyStr = JSON.stringify(payload);
+  try {
+    let saved = false;
+    let res = null;
+    try {
+      res = await fetch(api, {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: bodyStr
+      });
+    } catch (netErr) {
+      if (cspBlocked) throw netErr;
+      await fetch(api, {
+        method: 'POST',
+        mode: 'no-cors',
+        credentials: 'omit',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: bodyStr
+      });
+      saved = true;
+    }
+
+    if (res) {
+      const txt = await res.text();
+      let j = null;
+      try { j = JSON.parse(txt); } catch (pErr) {
+        throw new Error('html_resp');
+      }
+      if (j && j.ok) saved = true;
+      else throw new Error(j && j.error ? 'script:' + j.error : 'not_saved');
+    }
+
+    if (!saved) throw new Error('not_saved');
+    const stamp = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+    D.gsLastSync = stamp + ' (' + dfmt(date) + ')';
+    save(true);
+    setGsStatus('บันทึกวันที่ ' + dfmt(date) + ' ลง Google Sheet แล้วเมื่อ ' + stamp, 'ok');
+    if (!silent) toast('บันทึกวันที่ ' + dfmt(date) + ' ลง Google Sheet เรียบร้อย');
+  } catch (err) {
+    const em = String((err && err.message) || '');
+    if (cspBlocked) {
+      setGsStatus(
+        'เวอร์ชันออนไลน์นี้ถูกระบบความปลอดภัยบล็อกการเชื่อมต่อภายนอก จึงบันทึกลง Google Sheet ไม่ได้ — ข้อมูลเช็คลิสต์ยังบันทึกในเครื่องนี้ตามปกติ',
+        'err'
+      );
+      if (!silent) toast('บันทึกลง Google Sheet ไม่ได้บนเวอร์ชันออนไลน์');
+    } else if (em.startsWith('script:')) {
+      setGsStatus('Apps Script แจ้งข้อผิดพลาด: ' + em.slice(7), 'err');
+      if (!silent) toast('พบข้อผิดพลาดจาก Apps Script');
+    } else if (em === 'html_resp') {
+      setGsStatus('Google ตอบกลับเป็นหน้าล็อกอิน/หน้าเว็บ — กรุณาเช็คใน Apps Script (Manage deployments) ว่าตั้งสิทธิ์เป็น "ทุกคน (Anyone)" ตัวล่างสุด และเลือกเวอร์ชันใหม่แล้ว', 'err');
+      if (!silent) toast('กรุณาตั้งสิทธิ์ Apps Script เป็น "ทุกคน (Anyone)"');
+    } else {
+      setGsStatus('บันทึกไม่สำเร็จ: แนะนำกด Download แอปไปเปิดในเบราว์เซอร์จริง หรือเช็คว่า Apps Script ตั้งสิทธิ์เป็น "ทุกคน (Anyone)"', 'err');
+      if (!silent) toast('บันทึกลง Google Sheet ไม่สำเร็จ');
+    }
+  } finally {
+    setPushBusy(false);
+  }
+}
+
+let syncTimer = null;
+function scheduleAutoSync() {
+  clearTimeout(syncTimer);
+  setGsStatus('กำลังซิงก์วันที่ ' + dfmt(date) + ' อัตโนมัติ...', 'busy');
+  syncTimer = setTimeout(() => pushToSheet(true), 1400);
+}
+
+function copyCurrentZoneTSV() {
+  const R = route();
+  const z = R.v === 'z' ? R.z : D.zones[0];
+  const lines = z.items.map((it, i) => {
+    const r = rec(it.id);
+    return [
+      i + 1,
+      it.name,
+      dfmt(it.mfr) || it.mfrRaw || '',
+      dfmt(it.exp) || it.expRaw || '',
+      it.type || '-',
+      r.s === 'ok' ? '✔' : r.s === 'no' ? '✖' : '',
+      (r.n || '').replace(/[\t\r\n]+/g, ' '),
+      r.a || '',
+      r.b || ''
+    ].join('\t');
+  }).join('\n');
+  copyText(lines, 'คัดลอก "' + z.name + '" แล้ว นำไปวางที่ช่อง A5 ในชีตได้เลย');
+}
+
+function applyPastedTSV() {
+  const raw = $('#gsPasteTxt').value.trim();
+  if (!raw) { toast('กรุณาวางข้อมูลจาก Google Sheet ก่อน'); $('#gsPasteTxt').focus(); return; }
+  const R = route();
+  const z = R.v === 'z' ? R.z : D.zones[0];
+  const lines = raw.split(/\r?\n/).map(l => l.split('\t')).filter(cols => cols.some(x => x.trim()));
+  const rows = [];
+  lines.forEach(cols => {
+    const hasSeq = /^\d+$/.test((cols[0] || '').trim());
+    const r = hasSeq ? cols : ['', ...cols];
+    const nm = (r[1] || '').trim();
+    if (!nm || nm === 'ชื่อสินค้า' || nm === z.name || nm.startsWith('จะต้องมีการตรวจเช็ค')) return;
+    rows.push(r);
+  });
+  if (!rows.length) { toast('ไม่พบแถวรายการสินค้าที่นำเข้าได้'); return; }
+  applyImportedZones([{ name: z.sheetName || z.name, rows }], '');
+  save();
+  $('#gsPasteTxt').value = '';
+  $('#gsPasteWrap').hidden = true;
+  $('#gsModal').hidden = true;
+  location.hash = 'z-' + z.id;
+  render();
+  toast('นำเข้า ' + rows.length + ' รายการลงโซน "' + z.name + '" แล้ว');
+}
+
+document.addEventListener('click', e => {
+  if (e.target === $('#gsModal')) { $('#gsModal').hidden = true; return; }
+  const b = e.target.closest('[data-a]');
+  if (!b) return;
+  const a = b.dataset.a;
+  if (a === 'zscr') {
+    $('#nav').scrollBy({ left: (+b.dataset.d) * 185, behavior: 'smooth' });
+  } else if (a === 'gsOpen') $('#gsModal').hidden = false;
+  else if (a === 'gsClose') $('#gsModal').hidden = true;
+  else if (a === 'gsPull') pullFromSheet(false);
+  else if (a === 'gsPush') pushToSheet(false);
+  else if (a === 'gsScript') copyText(APPS_SCRIPT_CODE, 'คัดลอกโค้ด Apps Script แล้ว');
+  else if (a === 'gsCopy') copyCurrentZoneTSV();
+  else if (a === 'gsPasteToggle') {
+    const w = $('#gsPasteWrap');
+    w.hidden = !w.hidden;
+    if (!w.hidden) $('#gsPasteTxt').focus();
+  } else if (a === 'gsPasteApply') applyPastedTSV();
+});
+
+$('#gsUrl').addEventListener('input', e => {
+  D.gsApi = normalizeGsApi(e.target.value);
+  save(true);
+  setGsStatus(D.gsApi ? 'บันทึก Apps Script URL แล้ว พร้อมใช้งานกดปุ่มเดียว' : 'ยังไม่ได้ใส่ลิงก์ Web App URL', D.gsApi ? 'ok' : '');
+});
+
+$('#gsAuto').addEventListener('change', e => {
+  D.gsAuto = e.target.checked;
+  save(true);
+});
+
+$('#gsAutoPull').addEventListener('change', e => {
+  D.gsAutoPull = e.target.checked;
+  save(true);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#gsModal').hidden) $('#gsModal').hidden = true;
+});
+
+render();
+if (D.gsAutoPull) {
+  pullFromSheet(true);
+}
+
+const rollover = () => {
+  const t = todayStr();
+  if (t !== TODAY) {
+    if (date === TODAY) date = t;
+    render();
+  }
+};
+setInterval(rollover, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) rollover(); });
+/* ===== ดาวน์โหลดตารางเป็น PDF / ภาพ (เลย์เอาต์ A4 แนวนอนตามไฟล์ต้นแบบ) ===== */
+const EX = { W: 842, H: 595, X: 50, TW: 738, HY: 52, HH: 19, RH: 16.8, N: 28, C: [30, 110, 56, 46, 122, 66, 86, 44, 44] };
+const EXF = 'Sarabun, "Noto Sans Thai", Tahoma, sans-serif';
+/* แบ่งหน้าตาม PDF ต้นแบบ: แต่ละตู้เริ่มหน้าใหม่ (ตู้เล็ก ≤ 5 รายการต่อท้ายหน้าเดิมได้ถ้าหน้าไหว), ตู้ยาวไหลไปหน้าถัดไปโดยไม่ซ้ำแถวชื่อตู้, บวกหน้าว่างท้ายเล่ม */
+function exLayout() {
+  const pages = []; let cur = [];
+  const flush = () => { if (cur.length) pages.push(cur); cur = []; };
+  D.zones.forEach(z => {
+    if (!z.items.length) return;
+    const rows = [{ z: z.name }].concat(z.items.map((it, i) => ({ it, n: i + 1 })));
+    if (!(z.items.length <= 5 && cur.length && cur.length + rows.length <= EX.N)) flush();
+    rows.forEach(r => { if (cur.length >= EX.N) flush(); cur.push(r); });
+  });
+  flush(); pages.push([]);
+  return pages;
+}
+const exCount = () => exLayout().length;
+
+function exPage(rows, S) {
+  const c = document.createElement('canvas');
+  c.width = Math.round(EX.W * S); c.height = Math.round(EX.H * S);
+  const g = c.getContext('2d');
+  g.scale(S, S); g.fillStyle = '#fff'; g.fillRect(0, 0, EX.W, EX.H);
+  const k = EX.TW / EX.C.reduce((a, b) => a + b), xs = [EX.X];
+  EX.C.forEach(w => xs.push(xs[xs.length - 1] + w * k));
+  const font = (f, b) => { g.font = (b ? '700 ' : '400 ') + f + 'px ' + EXF; };
+  const T = (s, x, y, w, sz, b, al, col) => {
+    s = String(s || ''); if (!s) return;
+    let f = sz; font(f, b);
+    while (f > 5 && g.measureText(s).width > w - 4) { f -= 0.5; font(f, b); }
+    g.fillStyle = col || '#000'; g.textBaseline = 'middle'; g.textAlign = al || 'center';
+    g.fillText(s, al === 'left' ? x + 2 : x + w / 2, y);
+  };
+  const mark = (ok, cx, cy, s, col) => {
+    g.strokeStyle = col; g.lineWidth = s * .55; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+    if (ok) { g.moveTo(cx - s, cy); g.lineTo(cx - s * .3, cy + s * .7); g.lineTo(cx + s, cy - s * .8); }
+    else { g.moveTo(cx - s * .8, cy - s * .8); g.lineTo(cx + s * .8, cy + s * .8); g.moveTo(cx + s * .8, cy - s * .8); g.lineTo(cx - s * .8, cy + s * .8); }
+    g.stroke();
+  };
+  const cell = (i, y, h) => { g.strokeStyle = '#000'; g.lineWidth = .6; g.strokeRect(xs[i], y, xs[i + 1] - xs[i], h); };
+
+  const dd = date ? date.slice(8, 10) + ' / ' + date.slice(5, 7) + ' / ' + date.slice(2, 4) : 'DD / MM / YY ..................';
+  T('เช็คลิสต์รายการ วันหมดอายุสินค้าภายในสาขา', 213, 26, 400, 13, true);
+  T(dd, 628, 26, 170, 11, true, 'left');
+
+  const H = ['ลำดับ', 'ชื่อสินค้า', 'วันที่หมดอายุผู้ผลิต', 'วันหมดอายุ', 'ประเภทการตรวจสอบ (สิ้นวัน/3 วัน/7 วัน/1 เดือน)', '', 'หมายเหตุ', 'ผู้ตรวจสอบ 1', 'ผู้ตรวจสอบ 2'];
+  H.forEach((h, i) => { cell(i, EX.HY, EX.HH); T(h, xs[i], EX.HY + EX.HH / 2, xs[i + 1] - xs[i], 9, true); });
+  {
+    font(9, true);
+    const w1 = g.measureText('สถานะ (').width, x0 = (xs[5] + xs[6]) / 2 - (w1 + 22) / 2, y = EX.HY + EX.HH / 2;
+    g.fillStyle = '#000'; g.textBaseline = 'middle'; g.textAlign = 'left';
+    g.fillText('สถานะ (', x0, y); mark(true, x0 + w1 + 4, y, 3.2, '#000');
+    g.fillText('/', x0 + w1 + 9, y); mark(false, x0 + w1 + 15, y, 3.2, '#000'); g.fillText(')', x0 + w1 + 20, y);
+  }
+
+  rows.forEach((r, j) => {
+    const y = EX.HY + EX.HH + j * EX.RH, cy = y + EX.RH / 2;
+    for (let i = 0; i < 9; i++) cell(i, y, EX.RH);
+    if (r.z) {
+      g.fillStyle = '#6f6f6f'; g.fillRect(xs[1] + .3, y + .3, xs[2] - xs[1] - .6, EX.RH - .6);
+      T(r.z, xs[1], cy, xs[2] - xs[1], 9, true, 'center', '#fff'); return;
+    }
+    const it = r.it, q = rec(it.id), st = q.s;
+    const v = [r.n, it.name, dfmt(it.mfr), dfmt(it.exp) || (it.type === '-' ? '-' : ''), it.type, '', q.n, q.a, q.b];
+    v.forEach((s, i) => T(s, xs[i], cy, xs[i + 1] - xs[i], 8.5, false, i === 1 ? 'left' : 'center'));
+    if (st) mark(st === 'ok', (xs[5] + xs[6]) / 2, cy, 3.4, st === 'ok' ? '#166534' : '#991B1B');
+  });
+
+  T('จะต้องมีการตรวจเช็คและอัพเดทรายการสินค้าทุกครั้งที่มีสินค้าเข้ามาใหม่ เพื่อป้องกันสินค้าหมดอายุที่เกิดขึ้นภายในสาขา , ต้องมีการลงชื่อคนเปลี่ยนแปลง พร้อมชื่อ Duty ในการตรวจสอบซ้ำอีกรอบ', EX.X, 562, EX.TW, 9.5, true);
+  return c;
+}
+
+async function exPages(S, only) {
+  try { await Promise.all(['400', '700'].map(w => document.fonts.load(w + ' 12px Sarabun', 'ก'))); } catch (e) {}
+  const out = [];
+  exLayout().forEach((rows, p) => { if (only == null || only === p) out.push(exPage(rows, S)); });
+  return out;
+}
+
+const exBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+
+async function exPdf(cv) {
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const add = d => { const u = typeof d === 'string' ? enc.encode(d) : d; parts.push(u); len += u.length; };
+  const obj = (n, body) => { offs[n] = len; add(n + ' 0 obj\n' + body + '\nendobj\n'); };
+  const N = cv.length, tot = 3 + N * 3;
+  add('%PDF-1.4\n');
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Count ' + N + ' /Kids [' + cv.map((_, i) => (3 + i * 3) + ' 0 R').join(' ') + '] >>');
+  for (let i = 0; i < N; i++) {
+    const b = 3 + i * 3, jpg = new Uint8Array(await (await exBlob(cv[i], 'image/jpeg', 0.92)).arrayBuffer());
+    obj(b, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + EX.W + ' ' + EX.H + '] /Resources << /XObject << /Im0 ' + (b + 1) + ' 0 R >> >> /Contents ' + (b + 2) + ' 0 R >>');
+    offs[b + 1] = len;
+    add((b + 1) + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + cv[i].width + ' /Height ' + cv[i].height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n');
+    add(jpg); add('\nendstream\nendobj\n');
+    const cs = 'q ' + EX.W + ' 0 0 ' + EX.H + ' 0 0 cm /Im0 Do Q';
+    obj(b + 2, '<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
+  }
+  const xr = len;
+  add('xref\n0 ' + tot + '\n0000000000 65535 f \n');
+  for (let n = 1; n < tot; n++) add(String(offs[n]).padStart(10, '0') + ' 00000 n \n');
+  add('trailer\n<< /Size ' + tot + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF');
+  return new Blob(parts, { type: 'application/pdf' });
+}
+
+async function exSave(name, blob) {
+  let dl = null;
+  try { dl = window.claude && await window.claude.use('downloads'); } catch (e) {}
+  if (dl) { await dl.save({ filename: name, data: blob }); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+const exSel = $('#dlPage');
+function exFill() {
+  const n = exCount(), v = exSel.value;
+  if (exSel.dataset.n == n) return;
+  exSel.dataset.n = n;
+  exSel.innerHTML = '<option value="">บันทึกเฉพาะหน้า…</option>' + Array.from({ length: n }, (_, i) => '<option value="' + i + '">บันทึกภาพหน้า ' + (i + 1) + '/' + n + '</option>').join('');
+  exSel.value = '';
+}
+exFill();
+['focus', 'pointerdown'].forEach(e => exSel.addEventListener(e, exFill));
+
+async function exCan() {
+  try { return !window.claude || !!(await window.claude.use('downloads')); } catch (e) { return !window.claude; }
+}
+
+function exShow(cv) {
+  const o = document.createElement('div');
+  o.style.cssText = 'position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.85);overflow:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 10px calc(12px + env(safe-area-inset-bottom,0px))';
+  o.innerHTML = '<div style="color:#fff;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px"><span>กดค้างที่ภาพ (หรือคลิกขวา) แล้วเลือกบันทึกรูปภาพ</span><button type="button" style="padding:8px 14px;border-radius:8px;border:0;font-weight:700">ปิด</button></div>' +
+    cv.map(c => '<img alt="" style="display:block;width:100%;max-width:1100px;margin:0 auto 10px;background:#fff" src="' + c.toDataURL('image/jpeg', 0.92) + '">').join('');
+  o.querySelector('button').onclick = () => o.remove();
+  document.body.appendChild(o);
+}
+
+async function exRun(kind, btn) {
+  const old = btn.textContent; btn.disabled = true; btn.textContent = 'กำลังสร้างไฟล์…';
+  try {
+    const nm = 'expiry-checklist-' + (date || todayStr());
+    if (!(await exCan())) { exShow(await exPages(2, typeof kind === 'number' ? kind : null)); toast('กดค้างที่ภาพเพื่อบันทึก'); }
+    else if (kind === 'pdf') await exSave(nm + '.pdf', await exPdf(await exPages(2.5)));
+    else if (typeof kind === 'number') await exSave(nm + '-page' + (kind + 1) + '.png', await exBlob((await exPages(2.5, kind))[0], 'image/png'));
+    else {
+      for (let i = 0, n = exCount(); i < n; i++) {
+        btn.textContent = 'กำลังบันทึก ' + (i + 1) + '/' + n;
+        const fn = nm + '-page' + (i + 1) + '.png', bl = await exBlob((await exPages(2.5, i))[0], 'image/png');
+        try { await exSave(fn, bl); }
+        catch (e) { if (e && e.code === 'rate_limited') { await new Promise(r => setTimeout(r, 1500)); await exSave(fn, bl); } else throw e; }
+        await new Promise(r => setTimeout(r, 400));
+      }
+    }
+    toast('สร้างไฟล์เรียบร้อย');
+  } catch (e) { if (!(e && e.code === 'declined')) toast('สร้างไฟล์ไม่สำเร็จ' + (e && e.code ? ' (' + e.code + ')' : '') + ' ลองใหม่อีกครั้ง'); }
+  btn.disabled = false; btn.textContent = old;
+}
+$('#dlPdf').addEventListener('click', e => exRun('pdf', e.currentTarget));
+$('#dlImg').addEventListener('click', e => exRun('all', e.currentTarget));
+exSel.addEventListener('change', () => { const v = exSel.value; exSel.value = ''; if (v !== '') exRun(+v, $('#dlImg')); });
+/* ===== ปุ่มเต็มจอ ===== */
+{
+  const el = document.documentElement, btn = $('#fsBtn');
+  const on = () => document.fullscreenElement || document.webkitFullscreenElement;
+  btn.addEventListener('click', async () => {
+    try {
+      if (on()) { await (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      await (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    } catch (e) {
+      toast('เปิดเต็มจอจากหน้านี้ไม่ได้ · iPhone/iPad: กดแชร์ → "เพิ่มไปยังหน้าจอโฮม" แล้วเปิดจากไอคอน');
+    }
+  });
+}
+</script>
+</body>
+</html>
